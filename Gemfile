@@ -18,7 +18,7 @@ gem "tailwindcss-rails"
 gem "jbuilder"
 
 # Rich text editor for Node content, integrated with Action Text.
-gem "lexxy", "~> 0.9.21"
+gem "lexxy", "~> 1.0.4"
 
 # Use PostgreSQL in development and production
 gem "pg", ">= 1.5"
