@@ -1,5 +1,6 @@
 <% content_for :title, "Percorso Integrato — Scheda della persona" %>
 <% content_for :description, "Come funziona il Percorso Integrato, mostrato con la scheda di esempio di una persona: richiesta, apertura del percorso, professionisti, calendario delle sedute e programma di autonomia." %>
+<% content_for :head do %><%= stylesheet_link_tag "percorso_integrato_agenda", "data-turbo-track": "reload" %><% end %>
 <% content_for :landing_nav do %><%= render "brands/percorso_integrato/header" %><% end %>
 <%
   sheet = @sheet
@@ -16,13 +17,15 @@
   persona = sheet.fetch("persona")
   richiesta = sheet.fetch("richiesta")
   presa = sheet.fetch("presa_in_carico")
-  sedute = sheet.fetch("sedute").sort_by { |seduta| seduta.fetch("data") }
+  agenda = PercorsoIntegrato::SheetAgenda.new(sheet)
   autonomia = sheet.fetch("autonomia")
   label_class = "text-[11px] font-black uppercase tracking-wider text-slate-500"
   value_class = "mt-1 min-h-7 border-b border-slate-300 pb-1 text-sm font-semibold text-slate-900"
   number_class = "grid size-7 place-items-center rounded-full border-2 border-slate-900 text-xs"
-  main_tabs = [["info", "Info"], ["professionisti", "Professionisti"], ["calendario", "Calendario"]]
-  calendar_tabs = [["tutte", "Tutte", nil], *ambiti.map { |key, ambito| [key, ambito.fetch("etichetta").split(" / ").last.capitalize, key] }, ["autonomia", "Autonomia", nil]]
+  # Le schede sono link con ?scheda=: si possono condividere, e indietro/ricarica restano sulla stessa scheda.
+  main_tabs = [["info", "Info"], ["programma", "Programma professionisti"], ["calendario", "Calendario"]]
+  current_tab = main_tabs.map(&:first).include?(params[:scheda]) ? params[:scheda] : "info"
+  tab_path = ->(key) { key == "info" ? "#{request.path}#pi-scheda" : "#{request.path}?scheda=#{key}#pi-scheda" }
 %>
 
 <div class="min-h-screen bg-slate-50 text-slate-950">
@@ -36,18 +39,21 @@
       <%= link_to "Come funziona il Percorso Integrato →", percorso_integrato_guidelines_path, class: "text-sm font-black text-emerald-700 hover:text-emerald-900" %>
     </header>
 
-    <%# Schedario: le etichette stanno sopra il foglio e quella selezionata si unisce al foglio. %>
-    <div class="mt-6" data-controller="sheet-tabs">
-      <div class="pi-sheet-tablist" role="tablist" aria-label="Sezioni della scheda">
-        <% main_tabs.each_with_index do |(key, label), index| %>
-          <button type="button" role="tab" id="pi-tab-<%= key %>" aria-controls="pi-panel-<%= key %>" aria-selected="<%= index.zero? %>" tabindex="<%= index.zero? ? 0 : -1 %>"
-            class="pi-sheet-tab" data-key="<%= key %>" data-sheet-tabs-target="tab" data-action="sheet-tabs#select"><%= label %></button>
+    <%# Schedario: le etichette stanno sopra il foglio e quella selezionata si unisce al foglio.
+        Gli altri pannelli restano nella pagina nascosti, così la stampa li mostra tutti. %>
+    <div id="pi-scheda" class="pi-agenda mt-6 scroll-mt-4" data-controller="sheet-agenda">
+      <nav class="pi-sheet-tablist" aria-label="Sezioni della scheda">
+        <% main_tabs.each do |key, label| %>
+          <%= link_to label, tab_path.(key), id: "pi-tab-#{key}", class: "pi-sheet-tab", aria: { current: ("page" if key == current_tab) } %>
         <% end %>
-      </div>
+      </nav>
 
+    <datalist id="pi-agenda-locations">
+      <% ["Centro", "In autonomia", "Domicilio", "Online"].each do |place| %><option value="<%= place %>"></option><% end %>
+    </datalist>
     <article class="pi-sheet-folder" aria-label="Scheda di esempio">
 
-      <div role="tabpanel" id="pi-panel-info" aria-labelledby="pi-tab-info" data-key="info" data-sheet-tabs-target="panel">
+      <div id="pi-panel-info" class="pi-sheet-panel" <%= "hidden" unless current_tab == "info" %>>
         <section class="border-b border-slate-200 px-5 py-6 sm:px-7" aria-labelledby="pi-sheet-persona">
           <h2 id="pi-sheet-persona" class="flex items-center gap-3 text-lg font-black"><span class="<%= number_class %>">1</span>La persona</h2>
           <dl class="mt-4 grid gap-4 sm:grid-cols-3">
@@ -100,72 +106,19 @@
         </section>
       </div>
 
-      <section role="tabpanel" id="pi-panel-professionisti" aria-labelledby="pi-tab-professionisti" data-key="professionisti" data-sheet-tabs-target="panel" hidden class="px-5 py-6 sm:px-7">
-        <h2 id="pi-sheet-professionisti" class="text-lg font-black">Professionisti</h2>
-        <p class="mt-1 text-sm text-slate-600">Ogni professionista coinvolto scrive la sua valutazione e il programma che propone.</p>
-        <ul class="mt-4 grid gap-3">
-          <% sheet.fetch("professionisti").each do |pro| %>
-            <% color = color_for.(pro.fetch("ambito")) %>
-            <li class="rounded-xl border border-slate-200 p-4">
-              <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
-                <span class="size-3 rounded-full <%= color[:dot] %>" aria-hidden="true"></span>
-                <p class="font-black"><%= pro["nome"] %></p>
-                <p class="text-sm text-slate-500"><%= pro["ruolo"] %></p>
-                <% if pro["nome"] == presa["professionista"] %>
-                  <span class="rounded-full border border-slate-300 px-2 py-0.5 text-xs font-bold text-slate-600">Ha aperto il percorso</span>
-                <% end %>
-                <p class="ml-auto text-xs font-black uppercase tracking-wider <%= color[:text] %>"><%= ambiti.fetch(pro.fetch("ambito")).fetch("etichetta") %></p>
-              </div>
-              <dl class="mt-3 grid gap-3 md:grid-cols-2">
-                <div><dt class="<%= label_class %>">Visita · <%= format_date.(pro.dig("visita", "data")) %></dt><dd class="mt-1 text-sm leading-6 text-slate-700"><%= pro.dig("visita", "note") %></dd></div>
-                <div><dt class="<%= label_class %>">Programma proposto</dt><dd class="mt-1 text-sm leading-6 text-slate-700"><%= pro["programma"] %></dd></div>
-              </dl>
-            </li>
-          <% end %>
-        </ul>
+      <section id="pi-panel-programma" class="pi-sheet-panel px-5 py-6 sm:px-7" aria-labelledby="pi-sheet-programma" <%= "hidden" unless current_tab == "programma" %>>
+        <h2 id="pi-sheet-programma" class="text-lg font-black">Programma professionisti</h2>
+        <p class="mt-1 text-sm text-slate-600">Ogni professionista coinvolto scrive la sua valutazione e le voci del suo programma: quante sedute e dove. Le date si fissano nel calendario.</p>
+        <%= render "brands/percorso_integrato/agenda_programs", agenda: agenda, ambiti: ambiti, color_for: color_for, presa: presa, format_date: format_date %>
       </section>
 
-      <section role="tabpanel" id="pi-panel-calendario" aria-labelledby="pi-tab-calendario" data-key="calendario" data-sheet-tabs-target="panel" hidden class="px-5 py-6 sm:px-7">
-        <h2 class="text-lg font-black">Calendario</h2>
-        <div data-controller="sheet-tabs">
-          <div class="pi-sheet-filters" role="tablist" aria-label="Filtra il calendario">
-            <% calendar_tabs.each_with_index do |(key, label, ambito), index| %>
-              <% if key == "autonomia" %><span class="pi-sheet-filters__divider" aria-hidden="true"></span><% end %>
-              <button type="button" role="tab" id="pi-calendar-tab-<%= key %>" aria-controls="pi-calendar-<%= key %>" aria-selected="<%= index.zero? %>" tabindex="<%= index.zero? ? 0 : -1 %>"
-                class="pi-sheet-filter" data-key="<%= key %>" data-sheet-tabs-target="tab" data-action="sheet-tabs#select">
-                <% if ambito %><span class="size-3 rounded-full <%= color_for.(ambito)[:dot] %>" aria-hidden="true"></span><% end %><%= label %>
-              </button>
-            <% end %>
-          </div>
-
-          <div role="tabpanel" id="pi-calendar-tutte" aria-labelledby="pi-calendar-tab-tutte" data-key="tutte" data-sheet-tabs-target="panel">
-            <h3 class="pi-sheet-print-title">Sedute</h3>
-            <%= render "brands/percorso_integrato/scheda_sedute", sedute: sedute, ambiti: ambiti, color_for: color_for, format_date: format_date %>
-          </div>
-          <% ambiti.each_key do |ambito| %>
-            <%# Le sedute filtrate per ambito non si stampano: sono già in "Tutte". %>
-            <div role="tabpanel" id="pi-calendar-<%= ambito %>" aria-labelledby="pi-calendar-tab-<%= ambito %>" data-key="<%= ambito %>" data-sheet-tabs-target="panel" hidden class="pi-print-skip">
-              <%= render "brands/percorso_integrato/scheda_sedute", sedute: sedute.select { |seduta| seduta.fetch("ambito") == ambito }, ambiti: ambiti, color_for: color_for, format_date: format_date %>
-            </div>
-          <% end %>
-
-          <div role="tabpanel" id="pi-calendar-autonomia" aria-labelledby="pi-calendar-tab-autonomia" data-key="autonomia" data-sheet-tabs-target="panel" hidden>
-            <h3 class="pi-sheet-print-title">Autonomia</h3>
-            <p class="mt-4 text-sm text-slate-600"><span class="font-black text-slate-900">Settimana tipo da ripetere.</span> <%= autonomia["note"] %></p>
-            <ol class="pi-sheet-week">
-              <% autonomia.fetch("settimana").each do |day| %>
-                <li class="pi-sheet-week__day">
-                  <p class="pi-sheet-week__name"><%= day.fetch("giorno") %></p>
-                  <ul>
-                    <% day.fetch("attivita").each do |attivita| %>
-                      <li><span class="pi-sheet-week__box" aria-hidden="true"></span><%= attivita %></li>
-                    <% end %>
-                  </ul>
-                </li>
-              <% end %>
-            </ol>
-          </div>
-        </div>
+      <section id="pi-panel-calendario" class="pi-sheet-panel px-5 py-6 sm:px-7" aria-labelledby="pi-sheet-calendario" <%= "hidden" unless current_tab == "calendario" %>>
+        <h2 id="pi-sheet-calendario" class="text-lg font-black">Calendario</h2>
+        <p class="mt-1 text-sm text-slate-600">Per ogni voce del programma, cosa si fa in ogni seduta e quando. <%= autonomia["note"] %></p>
+        <p class="pi-agenda-draft-note">Compilazione di prova: i dati inseriti non vengono salvati.</p>
+        <%= render "brands/percorso_integrato/agenda_filters", agenda: agenda, sheet: sheet, ambiti: ambiti, color_for: color_for %>
+        <%= render "brands/percorso_integrato/agenda_calendar", agenda: agenda, sheet: sheet, ambiti: ambiti, color_for: color_for %>
+        <p class="pi-agenda-empty" data-sheet-agenda-target="empty" hidden>Nessuna seduta o attività per i filtri selezionati.</p>
       </section>
 
       <footer class="flex flex-wrap items-center justify-between gap-3 border-t border-amber-200 bg-amber-50 px-5 py-4 sm:px-7">

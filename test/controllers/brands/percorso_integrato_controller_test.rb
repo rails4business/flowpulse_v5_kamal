@@ -2,6 +2,8 @@ require "test_helper"
 
 module Brands
   class PercorsoIntegratoControllerTest < ActionDispatch::IntegrationTest
+    setup { travel_to Time.zone.parse("2026-11-26 12:00") }
+
     test "shows the example person sheet as home" do
       get percorso_integrato_path
 
@@ -12,17 +14,37 @@ module Brands
       assert_select "ul[aria-label='Ambito della richiesta'] li", count: 3
       assert_select "ul[aria-label='Ambito della richiesta'] li", text: /Dolore \/ patologia\s*\(richiesto\)/
       assert_select "section[aria-labelledby='pi-sheet-presa']", text: /Apertura del percorso.*presa in carico.*Laura Fisioterapista/m
-      assert_select "#pi-panel-professionisti li", text: /Laura Fisioterapista.*Ha aperto il percorso/m
+      assert_select "#pi-panel-programma li.pi-agenda-program", text: /Laura Fisioterapista.*Ha aperto il percorso/m
       assert_select "ul[aria-label='Aree su cui lavorare'] li", count: 5
       assert_select "ul[aria-label='Aree su cui lavorare'] li", text: /Recupero\s*\(proposta\)/
-      assert_select "#pi-sheet-professionisti", text: /Professionisti/
-      assert_select "[role='tablist'][aria-label='Sezioni della scheda'] [role='tab']", count: 3
-      assert_select "#pi-tab-info[aria-selected='true']", text: "Info"
-      assert_select "#pi-panel-professionisti[hidden]"
-      assert_select "[role='tablist'][aria-label='Filtra il calendario'] [role='tab']", count: 5
-      assert_select "#pi-calendar-tutte .pi-sheet-session", count: 5
-      assert_select "#pi-calendar-benessere", text: /Nessuna seduta in questo ambito/
-      assert_select "#pi-calendar-autonomia .pi-sheet-week__day", count: 7
+      assert_select "#pi-sheet-programma", text: "Programma professionisti"
+      assert_select "nav[aria-label='Sezioni della scheda'] a.pi-sheet-tab", count: 3
+      assert_select "#pi-tab-info[aria-current='page']", text: "Info"
+      assert_select "#pi-tab-programma[href='#{percorso_integrato_path}?scheda=programma#pi-scheda']"
+      assert_select "#pi-panel-info:not([hidden])"
+      assert_select "#pi-panel-programma[hidden]"
+      assert_select "#pi-panel-calendario[hidden]"
+      assert_select "[data-controller='sheet-agenda']", count: 1
+      assert_select "#pi-panel-programma details, #pi-panel-programma button", count: 0
+      assert_select "ol[aria-label='Programma di Laura Fisioterapista'] li.pi-agenda-item", count: 3
+      assert_select ".pi-agenda-item", text: /Sedute di fisioterapia\s*4\s*Centro Esempio, Cesena/
+      assert_select ".pi-agenda-item", text: /Lezioni di igiene posturale\s*2/
+      assert_select ".pi-agenda-filters", count: 1
+      assert_select ".pi-agenda-filters [data-filter='mode']", count: 3
+      assert_select ".pi-agenda-filters [data-filter='scopes']", count: 4
+      assert_select ".pi-agenda-filters [data-filter='areas']", count: 6
+      assert_select "#pi-panel-calendario .pi-agenda-voice", count: 6
+      assert_select "#pi-voice-laura-fisioterapia", text: /Sedute di fisioterapia.*4 di 4 fissate/m
+      assert_select "#pi-voice-paolo-lezioni", text: /Lezioni di igiene posturale.*1 di 2 fissate/m
+      assert_select "[data-kind='calendar-session']", count: 5
+      assert_select "[data-kind='calendar-slot']", count: 1, text: /Da fissare/
+      assert_select "[data-kind='calendar-slot'] input[type='date']", count: 1
+      assert_select "[data-kind='calendar-activity'] input[type='date']", count: 6
+      assert_select "#pi-agenda-locations option[value='Domicilio']", count: 1
+      assert_select "#pi-agenda-locations option[value='In autonomia']", count: 1
+      assert_select "[data-kind='calendar-activity']", count: 6
+      assert_select "[data-kind='calendar-activity'][data-activity='mobilita'][data-professional='laura'][data-mode='autonomia']", count: 1, text: /Lunedì, Mercoledì, Venerdì/
+      assert_select "[data-kind='calendar-session'][data-professional='paolo'][data-mode='professionista']", count: 1
       assert_select "a[href='#{percorso_integrato_guidelines_path}']", text: /Come funziona il Percorso Integrato/
       assert_select "nav[aria-label='Navigazione Percorso Integrato']"
       assert_select "details.pi-mobile-menu summary[aria-label='Apri il menu di Percorso Integrato']", text: /Menu/
@@ -34,6 +56,17 @@ module Brands
       end
       assert_select "header img[src*='percorso_integrato_vecchio.png']"
       assert_select "nav[aria-label='Navigazione Percorso Integrato'] a[href='#{percorso_integrato_guidelines_path}']", text: "Linee guida"
+    end
+
+    test "the sheet tab comes from the scheda param and unknown values fall back to info" do
+      get percorso_integrato_path(scheda: "calendario")
+      assert_select "#pi-tab-calendario[aria-current='page']"
+      assert_select "#pi-tab-info[aria-current]", count: 0
+      assert_select "#pi-panel-calendario:not([hidden])"
+      assert_select "#pi-panel-info[hidden]"
+
+      get percorso_integrato_path(scheda: "altro")
+      assert_select "#pi-tab-info[aria-current='page']"
     end
 
     test "assembles presentation complete model and public documentation in the guidelines" do

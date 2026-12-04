@@ -1,0 +1,296 @@
+---
+titolo: Progetto — Lezione 1.1 e StatoDiSalute.it
+descrizione: |-
+  ## Prompt per Codex
+
+  Agisci come sviluppatore senior Ruby on Rails e collaboratore alla progettazione didattica di PosturaCorretta. Analizza il codice esistente prima di proporre modifiche. L'obiettivo è organizzare la lezione 1.1 del corso «Inizia con PosturaCorretta» e progettare la sua integrazione con StatoDiSalute.it, mantenendo separati contenuti educativi e strumenti di autovalutazione.
+
+  ## 1. Contesto didattico
+
+  Il corso **Inizia con PosturaCorretta** comprende tre lezioni, fruibili in un'unica sessione oppure in più sessioni:
+
+  1. **1.1 · Fai il test del tuo stato di salute** — [pagina locale](http://localhost:3000/posturacorretta/percorsi/postura-recupero?tab=online&tappa=test-del-tuo-stato-di-salute)
+  2. **1.2 · Hai bisogno di un percorso integrato?** — [pagina locale](http://localhost:3000/posturacorretta/percorsi/postura-recupero?tab=online&tappa=introduzione-al-percorso-integrato)
+  3. **1.3 · La prima settimana con PosturaCorretta** — [pagina locale](http://localhost:3000/posturacorretta/percorsi/postura-recupero?tab=online&tappa=la-prima-settimana-con-posturacorretta)
+
+  Ogni lezione è costituita da capitoli (entità `Content` o equivalente da verificare nel repository). La struttura didattica prevede prima il materiale presentato nella lezione, cioè la teoria essenziale e l'esperienza pratica con la spiegazione minima necessaria, poi gli approfondimenti. Intervenire esclusivamente sulla 1.1 in questa fase, preservando la navigazione e le altre lezioni.
+
+  ## 2. Obiettivo della lezione 1.1
+
+  Consentire alla persona di fermarsi, osservare il proprio stato di salute percepito, compilare un test e comprendere il significato dell'autovalutazione prima di affrontare il Percorso Integrato.
+
+  Messaggi essenziali:
+
+  - La valutazione clinica e la diagnosi competono ai professionisti sanitari secondo le rispettive competenze. L'autovalutazione è invece un esercizio di osservazione personale e non sostituisce una valutazione clinica.
+  - Spesso si identifica la salute con l'assenza di malattia. Il preambolo della Costituzione dell'OMS definisce la salute come uno stato di completo benessere fisico, mentale e sociale e non soltanto come assenza di malattia o infermità.
+  - Il modello biopsicosociale permette di considerare dimensioni diverse e interconnesse della salute. Non va confuso con la definizione OMS, pur essendo coerente con una visione multidimensionale.
+  - Esistono questionari standardizzati per misurare aspetti dello stato di salute e della qualità della vita. Il test PosturaCorretta è uno strumento semplificato di autovalutazione, da non presentare come validato clinicamente in assenza di evidenze.
+  - Il risultato costituisce un punto di partenza per riflettere e individuare eventuali priorità, non una diagnosi né un'indicazione automatica di trattamento.
+
+  Riferimento istituzionale da verificare prima della pubblicazione: Costituzione OMS, https://www.who.int/about/governance/constitution
+
+  ## 3. Capitoli della lezione 1.1
+
+  ### Corso 1 · Inizia con PosturaCorretta
+
+  Il corso comprende tre lezioni, fruibili in un'unica sessione oppure in più sessioni. Ogni lezione è organizzata in capitoli (`Content`).
+
+  1. **1.1 · Fai il test del tuo stato di salute** — Dove sono?
+  2. **1.2 · Hai bisogno di un percorso integrato?** — In quale direzione andare?
+  3. **1.3 · La prima settimana con PosturaCorretta** — Da dove comincio concretamente?
+
+  ### 1.1 · Fai il test del tuo stato di salute
+
+  #### Obiettivo
+
+  Prendere consapevolezza del proprio stato di salute attraverso un'autovalutazione, comprendendo che la salute non coincide semplicemente con l'assenza di malattia.
+
+  La lezione mantiene il principio didattico di PosturaCorretta: prima il materiale presentato nella lezione, cioè una breve introduzione teorica e l'esperienza pratica con la spiegazione minima necessaria, poi gli approfondimenti.
+
+  #### A. Introduzione — Comprendere cosa stiamo facendo
+
+  L'introduzione dovrebbe richiedere complessivamente non più di 3–5 minuti di lettura.
+
+  | Content | Titolo | Obiettivo |
+  |---|---|---|
+  | 1.1.1 | Che cos'è la salute? | Superare il concetto di salute come assenza di malattia e introdurre la definizione dell'OMS, che comprende il benessere fisico, mentale e sociale. |
+  | 1.1.2 | Valutazione e autovalutazione dello stato di salute | Comprendere la differenza tra valutazione professionale e percezione personale. L'autovalutazione non sostituisce una valutazione clinica. |
+  | 1.1.3 | Il nostro test dello stato di salute | Presentare brevemente i sette ambiti e la possibilità di scegliere tra versione base e completa. |
+
+  #### B. Pratica — Fai esperienza
+
+  Struttura del test, uguale per tutti i sette colori:
+
+  1. **Domanda d'ingresso:** una domanda per capire com'è quel colore per la persona.
+  2. **Domande di approfondimento:** obbligatorie per Rosso, Arancione e Giallo (la base valutata); facoltative da Verde a Violetto, proposte come esplorazione per chi ha voglia, energia e risorse, chiedendo anche se la persona se ne sta già occupando.
+
+  Un capitolo per ogni colore. Ogni capitolo segue lo stesso schema: breve spiegazione dell'aspetto della salute, link diretto al quiz di quel colore su StatoDiSalute.it (o pagina del PDF), indicazioni per leggere il proprio risultato.
+
+  | Content | Titolo | Obiettivo |
+  |---|---|---|
+  | 1.1.4 | Fai il test del tuo stato di salute | Ingresso alla pratica: scaricare il PDF oppure compilare il test online su [StatoDiSalute.it](https://statodisalute.it/); spiegare la struttura per colori (domanda d'ingresso, approfondimenti obbligatori e facoltativi). |
+  | 1.1.5 | Rosso · La tua salute è in pericolo? | Chi può aiutarti: i professionisti sanitari. Cura di una patologia e riabilitazione. Il Rosso è un segnale: deve far nascere il dubbio che serva un intervento sanitario. Include le domande di contesto (patologie, sintomi non chiariti, farmaci, interventi recenti). Approfondimento obbligatorio. |
+  | 1.1.6 | Arancione · Prevenzione | Spiegazione dell'ambito e quiz Arancione. Approfondimento obbligatorio. |
+  | 1.1.7 | Giallo · Performance | Spiegazione dell'ambito e quiz Giallo. Approfondimento obbligatorio. |
+  | 1.1.8 | Esplora gli altri colori | Presentazione breve di Verde, Azzurro, Indaco e Violetto attraverso la loro domanda d'ingresso; invito a esplorarli, con link ai capitoli di approfondimento. |
+  | 1.1.9 | Osserva i tuoi risultati | Leggere i risultati di Rosso, Arancione e Giallo, le risposte d'ingresso degli altri colori e il punto di partenza consigliato. |
+
+  Il download del PDF e il test online fanno parte dello stesso Content, perché rappresentano due modalità per effettuare la medesima attività.
+
+  #### C. Approfondimenti — Comprendere e approfondire
+
+  Verde, Azzurro, Indaco e Violetto hanno un capitolo dedicato tra gli approfondimenti: li affronta chi sceglie di andare a fondo.
+
+  | Content | Titolo | Obiettivo |
+  |---|---|---|
+  | 1.1.10 | Verde · Benessere | Spiegazione dell'ambito e quiz di approfondimento facoltativo. |
+  | 1.1.11 | Azzurro · Conoscenza ed espressione del corpo | Spiegazione dell'ambito e quiz di approfondimento facoltativo. |
+  | 1.1.12 | Indaco · Consapevolezza | Spiegazione dell'ambito e quiz di approfondimento facoltativo. |
+  | 1.1.13 | Violetto · Evoluzione e connessione | Spiegazione dell'ambito e quiz di approfondimento facoltativo. |
+  | 1.1.14 | Il modello biopsicosociale della salute | Comprendere le interazioni tra biologia, psicologia e ambiente sociale. |
+  | 1.1.15 | I sette ambiti dello stato di salute | Il modello nel suo insieme: relazioni tra gli ambiti e ordine dei colori. |
+  | 1.1.16 | I questionari e gli strumenti di valutazione della salute | Presentare gli strumenti standardizzati e validati disponibili, da ricercare e integrare progressivamente. |
+  | 1.1.17 | Come cambia il nostro stato di salute nel tempo | Comprendere l'utilità di ripetere periodicamente l'autovalutazione. |
+  | 1.1.18 | Dal tuo stato di salute al Percorso Integrato | Introdurre la lezione successiva. |
+
+  #### Indicazioni per StatoDiSalute.it
+
+  - Rendere disponibili tutti e sette gli ambiti dell'autovalutazione.
+  - Ogni colore ha una domanda d'ingresso; le domande di approfondimento sono obbligatorie per Rosso, Arancione e Giallo e facoltative da Verde a Violetto.
+  - Le domande d'ingresso da Verde a Violetto sono proposte di esplorazione: non producono un punteggio, ma invitano la persona a capire se se ne sta già occupando e se vuole approfondire.
+  - Prevedere un link diretto al quiz di ogni singolo colore, per collegarlo al capitolo corrispondente della lezione, conservando le risposte già fornite.
+  - Rosso come segnale di attenzione sanitaria: le domande di contesto non entrano nel punteggio, ma se segnalano criticità mostrano l'invito a rivolgersi a un professionista sanitario.
+  - Proporre l'esplorazione in base all'esito della base: se il Rosso segnala criticità, l'esplorazione resta disponibile ma in secondo piano; se il Giallo indica energia e risorse, viene proposta in evidenza.
+  - Indicare nel risultato il punto di partenza consigliato (il primo colore, dal Rosso in su, nella fascia da approfondire), senza bloccare l'accesso ai colori successivi e senza usare termini come «bloccato» o «livello superiore».
+  - Presentare i risultati come autovalutazione, non come diagnosi clinica.
+  - Integrare progressivamente ulteriori questionari standardizzati, verificandone validazione e condizioni d'uso.
+  - Consentire il ritorno alla lezione di PosturaCorretta dopo il test.
+
+  #### Struttura didattica da replicare nelle future lezioni
+
+  1. **Introduzione:** perché facciamo questa attività? (teoria essenziale)
+  2. **Pratica:** facciamo esperienza diretta, con la spiegazione minima necessaria.
+  3. **Approfondimenti:** comprendiamo meglio ciò che abbiamo sperimentato (facoltativi).
+  4. **Continuità:** come portiamo questa esperienza nella vita quotidiana?
+
+  Gli approfondimenti teorici non devono necessariamente essere obbligatori per proseguire alla lezione successiva. La persona deve poter iniziare il proprio percorso senza essere sommersa dalle informazioni, mantenendo la possibilità di tornare ad approfondire.
+
+  #### Prima fase di implementazione
+
+  Predisporre i Content con i titoli nell'ordine indicato. I contenuti definitivi potranno essere sviluppati progressivamente. Non inventare i nomi dei sette ambiti, le domande o il sistema di punteggio: recuperare quanto già disponibile nel progetto e lasciare aperte le decisioni non ancora definite.
+
+  **Principio guida:** educazione alla salute attraverso l'esperienza.
+
+  ## 4. StatoDiSalute.it — esperienza di autovalutazione
+
+  Sito di destinazione: https://statodisalute.it/
+
+  Prima di implementare, identificare il repository effettivo, l'architettura attuale, i questionari esistenti, le modalità di persistenza e l'eventuale autenticazione. Non presumere che appartenga alla stessa applicazione Rails: in questo repository esistono già le pagine `/stato-di-salute`, `/stato-di-salute/corso` e `/stato-di-salute/about` (`config/routes.rb`), da verificare.
+
+  Fonti esistenti da usare, senza inventare domande o punteggi:
+
+  - `test_stato_salute.md` — bozza del test: sette colori (Rosso, Arancione, Giallo, Verde, Azzurro, Indaco, Violetto), domande, scala 0–4, item invertiti, punteggio per ambito e soglie provvisorie. Da rivedere con i professionisti sanitari prima dell'uso con pazienti.
+  - `landing_stato_salute.md` — testo della landing da approvare. Se il repository non è accessibile, documentare i requisiti e limitarsi alle modifiche fattibili su PosturaCorretta.
+
+  ### Flusso utente desiderato
+
+  1. Pagina di ingresso con breve spiegazione del test e pulsante «Inizia il test».
+  2. Quiz guidato, preferibilmente una domanda per schermata oppure un piccolo gruppo di domande coerenti.
+  3. Indicatore di avanzamento, possibilità di tornare indietro e modificare le risposte.
+  4. Riepilogo dei risultati base, con spiegazione prudente di ciò che rappresentano.
+  5. Possibilità di continuare con gli ambiti di approfondimento, senza ripetere le risposte già fornite.
+  6. Riepilogo completo quando tutti i sette ambiti sono stati compilati.
+  7. Collegamento per tornare alla lezione 1.1 di PosturaCorretta e proseguire alla 1.2.
+
+  ### Versione base e completa
+
+  Il test completo comprende sette ambiti. La base valutata comprende Rosso, Arancione e Giallo, con approfondimento obbligatorio. Verde, Azzurro, Indaco e Violetto hanno solo la domanda d'ingresso obbligatoria; il loro approfondimento è facoltativo.
+
+  Decisioni aperte: formulazione della domanda d'ingresso di ogni colore; se la domanda d'ingresso di Rosso, Arancione e Giallo entra nel punteggio; come presentare nel risultato i colori di cui è stata compilata solo la domanda d'ingresso.
+
+  - Rendere configurabile l'insieme ordinato degli ambiti con approfondimento obbligatorio; non codificarlo rigidamente nella logica applicativa.
+  - Consentire l'accesso facoltativo agli ambiti rimanenti anche dopo il completamento della versione base.
+  - Non confondere gli ambiti del test con le 5 M o con i tre colori del Percorso Integrato.
+  - Recuperare e preservare domande, scale, ordine e regole di calcolo già esistenti. Se mancanti o non documentate, non inventare punteggi, soglie o classificazioni.
+  - Distinguere risposte mancanti da punteggi bassi. Non produrre un risultato globale completo da dati parziali senza una metodologia esplicita.
+  - Mantenere leggibili i risultati anche senza affidarsi esclusivamente ai colori.
+
+  ## 5. Questionari di approfondimento — fase successiva
+
+  Predisporre una struttura estendibile, senza implementare subito un catalogo completo. Ricercare fonti primarie e valutare, a titolo esplorativo, WHOQOL-BREF, EQ-5D, SF-12/SF-36 e PROMIS, oltre ad altri strumenti pertinenti.
+
+  Per ogni strumento verificare finalità, popolazione, versione italiana, validazione, licenza, autorizzazioni per riproduzione digitale, modalità di scoring e limiti interpretativi. Non riprodurre questionari protetti senza autorizzazione. Distinguere strumenti di qualità della vita da strumenti di screening o di valutazione funzionale. Non presentare tutti come equivalenti.
+
+  ## 6. Requisiti tecnici e di tutela dei dati
+
+  - Rispettare architettura, convenzioni, componenti UI e modelli esistenti. Stack di riferimento da verificare: Rails 8, Turbo/Stimulus, Importmap, CSS Zero, PostgreSQL.
+  - Evitare dipendenze aggiuntive, nuovi modelli o duplicazioni non necessari.
+  - Usare URL configurabili per i collegamenti tra applicazioni; non pubblicare URL localhost in produzione.
+  - Non trasferire risposte, punteggi o identificativi sanitari tra domini attraverso query string o strumenti di analytics.
+  - Privilegiare una compilazione anonima senza account obbligatorio per il primo MVP, se compatibile con il sistema esistente. Chiarire se e come i dati vengono conservati; non introdurre persistenza server-side di dati sanitari senza un progetto privacy approvato (finalità, base giuridica, minimizzazione, accessi, retention e sicurezza).
+  - Se si propone salvataggio, ripresa in sessioni successive, account o storico, esplicitare la soluzione tecnica e le conseguenze per privacy e sicurezza prima di implementarla.
+  - Inserire indicazioni chiare sui limiti del test e sulla possibilità di rivolgersi a un professionista sanitario quando necessario.
+  - Verificare navigazione mobile, accessibilità da tastiera, contrasto, gestione errori e link di ritorno.
+
+  ## 7. Piano di lavoro proposto
+
+  ### Fase A — Analisi e inventario
+
+  Individuare percorsi, lezioni, Content, seed/import, routes, controller, view, test, eventuali documenti scaricabili e il repository di StatoDiSalute.it. Identificare i sette ambiti originali e le relative regole. Riportare file e componenti interessati, lacune e rischi.
+
+  ### Fase B — Struttura didattica 1.1
+
+  Predisporre i capitoli, l'introduzione breve, la CTA verso StatoDiSalute.it, il download se disponibile e il passaggio alla 1.2. Utilizzare il sistema di gestione dei contenuti esistente; rendere eventuali seed/import idempotenti e preservare il materiale attuale.
+
+  ### Fase C — Quiz StatoDiSalute.it
+
+  Progettare il flusso mobile-first, la configurazione base/completa, la navigazione tra domande e il riepilogo. Implementare dopo approvazione del piano e delle regole effettive del test.
+
+  ### Fase D — Integrazione e verifica
+
+  Verificare il percorso completo PosturaCorretta → test online → risultato → ritorno → lezione 1.2. Testare domande d'ingresso dei sette colori, approfondimenti obbligatori di Rosso, Arancione e Giallo, approfondimenti facoltativi da Verde a Violetto, risposte incomplete, navigazione indietro, comportamento su mobile e assenza di regressioni.
+
+  ### Fase E — Approfondimenti futuri
+
+  Ricerca e integrazione progressiva dei questionari standardizzati, completamento dei testi teorici ed eventuale storico personale. Fuori dal perimetro del primo MVP.
+
+  ## 8. Criteri di accettazione del primo MVP
+
+  - La lezione 1.1 contiene una struttura ordinata di capitoli pratici e teorici, senza alterare 1.2 e 1.3.
+  - È chiara la distinzione tra autovalutazione e valutazione clinica.
+  - Il collegamento a StatoDiSalute.it funziona e il download è disponibile solo se esiste un documento reale.
+  - Il quiz utilizza i sette ambiti effettivi del metodo: domanda d'ingresso per ogni colore, approfondimento obbligatorio per Rosso, Arancione e Giallo, facoltativo per gli altri.
+  - L'utente può completare il test base e continuare facoltativamente fino a sette ambiti senza reinserire le risposte.
+  - Il riepilogo non formula diagnosi, punteggi non documentati o prescrizioni automatiche.
+  - Il percorso di ritorno a PosturaCorretta è chiaro.
+  - I contenuti incompleti restano in bozza; i test automatici pertinenti passano.
+
+
+  ## 9. Modalità operativa richiesta a Codex
+
+  Per questa prima esecuzione **non modificare il codice**. Produci un'analisi dello stato attuale e un piano implementativo a step piccoli, verificabili e approvabili, distinguendo le due applicazioni. Indica per ciascuno step obiettivo, file coinvolti, dipendenze, rischi e test di accettazione. Se sono presenti `docs_rails4b` e il workflow `rails4b_ai_flow`, rispettarne le convenzioni e prepara il piano nel formato previsto dal repository, senza inventare uno schema YAML.
+
+  Evidenzia le decisioni ancora aperte: formulazione delle domande d'ingresso, eventuale punteggio delle domande d'ingresso della base, disponibilità del test scaricabile, scoring, repository di StatoDiSalute.it, salvataggio e ripresa del quiz. Non bloccare l'analisi per questi elementi: separa gli step immediatamente realizzabili da quelli dipendenti da conferma.
+
+  Attendi l'approvazione del piano prima delle modifiche applicative. Nelle fasi successive, non effettuare commit, push o deploy senza autorizzazione esplicita.
+dominio: posturacorretta.org
+responsabile: markpostura
+steps:
+- id: 01_analisi_inventario
+  titolo: Analisi e inventario della lezione 1.1 e di StatoDiSalute
+  descrizione: |-
+    Fase A, senza modificare codice o dati. Individua come è costruita oggi la lezione 1.1 (nodo test-del-tuo-stato-di-salute nel percorso postura-recupero): Node, Content, config/nodes.yml e import, database, controller, viste e test. Verifica se i Content hanno già uno stato bozza/pubblicato. Analizza le pagine esistenti /stato-di-salute, /stato-di-salute/corso e /stato-di-salute/about, il capitolo il-tuo-stato-di-salute nella lezione 1.2, test_stato_salute.md, landing_stato_salute.md ed eventuali PDF scaricabili. Riporta file coinvolti, lacune, rischi e se StatoDiSalute.it vive in questa applicazione. Fermati e attendi revisione.
+  sessioni: []
+- id: 02_struttura_test_colori
+  titolo: Adeguare test_stato_salute.md alla struttura per colori
+  descrizione: |-
+    Aggiorna l'impianto di test_stato_salute.md secondo le sezioni 3 e 4 del piano: domanda d'ingresso per ogni colore, approfondimenti obbligatori per Rosso, Arancione e Giallo, facoltativi da Verde a Violetto; domande di contesto spostate nel Rosso, senza punteggio. Conserva tutte le domande, le scale e le regole esistenti. Non inventare le domande d'ingresso: lascia per ogni colore un punto aperto da decidere negli step successivi. Fermati e attendi revisione.
+  sessioni: []
+- id: 03_colore_rosso
+  titolo: Rosso · La tua salute è in pericolo?
+  descrizione: |-
+    Lavora solo sul Rosso, insieme all'utente. Proponi la domanda d'ingresso, l'organizzazione delle domande di approfondimento con quelle di contesto, il messaggio di invito al professionista sanitario e una bozza del testo del capitolo 1.1.5 (chi può aiutarti: professionisti sanitari; cura di una patologia e riabilitazione). Non scrivere nulla nei file senza approvazione; dopo l'approvazione aggiorna test_stato_salute.md e il testo del capitolo. Fermati.
+  sessioni: []
+- id: 04_colore_arancione
+  titolo: Arancione · Prevenzione
+  descrizione: |-
+    Lavora solo sull'Arancione, insieme all'utente: domanda d'ingresso, revisione delle domande di approfondimento obbligatorie e bozza del testo del capitolo 1.1.6. Scrivi nei file solo dopo approvazione. Fermati.
+  sessioni: []
+- id: 05_colore_giallo
+  titolo: Giallo · Performance
+  descrizione: |-
+    Lavora solo sul Giallo, insieme all'utente: domanda d'ingresso, revisione delle domande di approfondimento obbligatorie e bozza del testo del capitolo 1.1.7. Considera che il Giallo indica energia e risorse per proporre l'esplorazione degli altri colori. Scrivi nei file solo dopo approvazione. Fermati.
+  sessioni: []
+- id: 06_colore_verde
+  titolo: Verde · Benessere
+  descrizione: |-
+    Lavora solo sul Verde, insieme all'utente: domanda d'ingresso come proposta di esplorazione (senza punteggio, chiede se la persona se ne sta già occupando), revisione delle domande di approfondimento facoltative e bozza del testo del capitolo 1.1.10. Scrivi nei file solo dopo approvazione. Fermati.
+  sessioni: []
+- id: 07_colore_azzurro
+  titolo: Azzurro · Conoscenza ed espressione del corpo
+  descrizione: |-
+    Lavora solo sull'Azzurro, insieme all'utente: domanda d'ingresso di esplorazione, revisione delle domande di approfondimento facoltative e bozza del testo del capitolo 1.1.11. Scrivi nei file solo dopo approvazione. Fermati.
+  sessioni: []
+- id: 08_colore_indaco
+  titolo: Indaco · Consapevolezza
+  descrizione: |-
+    Lavora solo sull'Indaco, insieme all'utente: domanda d'ingresso di esplorazione, revisione delle domande di approfondimento facoltative e bozza del testo del capitolo 1.1.12. Scrivi nei file solo dopo approvazione. Fermati.
+  sessioni: []
+- id: 09_colore_violetto
+  titolo: Violetto · Evoluzione e connessione
+  descrizione: |-
+    Lavora solo sul Violetto, insieme all'utente: domanda d'ingresso di esplorazione, revisione delle domande di approfondimento facoltative e bozza del testo del capitolo 1.1.13. Scrivi nei file solo dopo approvazione. Fermati.
+  sessioni: []
+- id: 10_risultati_ed_esplorazione
+  titolo: Regole del risultato e punto di partenza consigliato
+  descrizione: |-
+    Con l'utente, definisci come si presenta il risultato: punteggi per ambito di Rosso, Arancione e Giallo, risposte d'ingresso degli altri colori senza punteggio, invito al professionista dal Rosso, proposta dell'esplorazione in base a Rosso e Giallo, punto di partenza consigliato senza blocchi. Decidi se la domanda d'ingresso dei colori base entra nel punteggio. Aggiorna test_stato_salute.md solo dopo approvazione. Fermati.
+  sessioni: []
+- id: 11_testi_introduzione_e_teoria
+  titolo: Bozze dei capitoli di introduzione e approfondimento teorico
+  descrizione: |-
+    Prepara le bozze dei capitoli 1.1.1–1.1.4, 1.1.8, 1.1.9 e 1.1.14–1.1.18 seguendo la sezione 3 del piano. Verifica la fonte OMS indicata. Per i questionari standardizzati (1.1.16) limita il testo a un'introduzione, senza riprodurre strumenti protetti. Brevi e chiari: l'introduzione non supera 3–5 minuti di lettura. Fermati e attendi revisione.
+  sessioni: []
+- id: 12_capitoli_lezione_1_1
+  titolo: Creare i capitoli della lezione 1.1 nel sistema dei contenuti
+  descrizione: |-
+    In base all'analisi dello step 01, crea i 18 Content della lezione 1.1 nell'ordine della sezione 3, usando il sistema esistente (modifica dei YAML e import, senza inventare schemi). I capitoli incompleti restano in bozza e non sono visibili agli utenti. Non alterare le lezioni 1.2 e 1.3; decidi con l'utente cosa fare del capitolo il-tuo-stato-di-salute della 1.2. Import idempotente. Esegui i test pertinenti solo dopo aver chiesto. Fermati.
+  sessioni: []
+- id: 13_collegamenti_statodisalute
+  titolo: Collegamenti tra lezione 1.1 e StatoDiSalute.it
+  descrizione: |-
+    Aggiungi nei capitoli i link al test con URL configurabile (mai localhost in produzione) e, se disponibili, i link diretti al quiz di ogni colore. Il download del PDF compare solo se esiste un documento reale. Nessun dato di risposta passa nella query string. Prevedi il ritorno alla lezione. Fermati.
+  sessioni: []
+- id: 14_progetto_quiz_statodisalute
+  titolo: Progettare il quiz di StatoDiSalute.it
+  descrizione: |-
+    Senza implementare: in base allo step 01 e alle regole approvate negli step 02–10, proponi il flusso mobile-first del quiz (domanda d'ingresso per colore, approfondimenti obbligatori e facoltativi, avanzamento, ritorno indietro, risultato, link diretti per colore, ritorno a PosturaCorretta), la persistenza senza dati sanitari lato server e i test. Se il lavoro è troppo grande o riguarda un'altra applicazione, proponi un nuovo progetto Rails4Business e fermati.
+  sessioni: []
+- id: 15_verifica_percorso
+  titolo: Verifica del percorso completo
+  descrizione: |-
+    Verifica il percorso lezione 1.1 → test → risultato → ritorno → lezione 1.2 su desktop e mobile: ordine dei capitoli, bozze non visibili, link configurati, accessibilità da tastiera e contrasto, assenza di regressioni nelle lezioni 1.2 e 1.3. Proponi i test da eseguire e attendi conferma prima di lanciarli. Documenta l'esito e fermati.
+  sessioni: []
+chiusura:
+  commit_push: false
+  deploy: false

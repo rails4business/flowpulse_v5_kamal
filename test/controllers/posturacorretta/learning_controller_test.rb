@@ -119,7 +119,7 @@ class Posturacorretta::LearningControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_select "#line-learning-aside", text: /Linea generica.*Corso generico.*Generica/m
-    assert_select "[data-course-video-placeholder]", count: 1
+    assert_select "[data-course-video-placeholder]", count: 0
     assert_select "h1", text: "Corso generico"
     assert_select "p", text: "Introduzione del corso generico."
     assert_select "#capitoli a[href='#{posturacorretta_postura_recupero_path(tappa: lesson.slug, tab: "online")}']", text: /Generica/

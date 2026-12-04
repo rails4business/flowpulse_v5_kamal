@@ -7,7 +7,7 @@ module Posturacorretta
 
       assert_equal 3, journey.station_number
       assert_equal 3, journey.stations.size
-      assert_equal "Inizia con PosturaCorretta", journey.line.fetch("title")
+      assert_equal "Inizia il percorso", journey.line.fetch("title")
     end
 
     test "uses a dedicated line and aside program for the educational path" do

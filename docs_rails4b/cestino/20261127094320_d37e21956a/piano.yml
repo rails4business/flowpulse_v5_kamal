@@ -20,6 +20,9 @@ steps:
   lavorazione:
     progettazione: in_lavorazione
   tempo_impiegato: 0
+  tempo_precedente_minuti: 0
+  sessioni: []
+  storico_approvazioni: []
 - id: 02_autenticazione
   titolo: Autenticazione
   descrizione: Consentire accesso e uscita degli utenti.
@@ -39,6 +42,9 @@ steps:
     implementazione: da_fare
     revisione: da_fare
   tempo_impiegato: 0
+  tempo_precedente_minuti: 0
+  sessioni: []
+  storico_approvazioni: []
 - id: 03_progetti
   titolo: Gestione progetti
   descrizione: Creare e visualizzare i propri progetti.
@@ -58,6 +64,9 @@ steps:
     implementazione: da_fare
     revisione: da_fare
   tempo_impiegato: 0
+  tempo_precedente_minuti: 0
+  sessioni: []
+  storico_approvazioni: []
 - id: 04_obiettivi
   titolo: Gestione obiettivi
   descrizione: Associare obiettivi ai progetti.
@@ -77,3 +86,8 @@ steps:
     implementazione: da_fare
     revisione: da_fare
   tempo_impiegato: 0
+  tempo_precedente_minuti: 0
+  sessioni: []
+  storico_approvazioni: []
+bozza: bozze/demo_generaimpresa_mvp.md
+bozza_impronta: 50cd9cbe8496ef86e1389af5c05906c659c7b3cb89208c91ab1c915e36ddac84

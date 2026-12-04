@@ -1,14 +1,16 @@
 #!/usr/bin/env bash
 # Automatizza il backup già fatto a mano: pg_dump nel container del database via SSH,
-# salvato in ~/Documents/Backups/flowpulse con permessi 600 e SHA256SUMS.txt aggiornato.
+# salvato nella repository privata dei dati con permessi 600 e SHA256SUMS.txt aggiornato.
 # Uso: bin/backup_production_db
 set -euo pipefail
 
-DEST_DIR="${HOME}/Documents/Backups/flowpulse"
-KEEP=8
+PROJECT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
+BACKUP_ROOT="${FLOWPULSE_BACKUP_DIR:-${PROJECT_DIR}/../backup_docs_flowpulse_5/database_dumps}"
+DEST_DIR="${BACKUP_ROOT}/produzione"
+KEEP="${FLOWPULSE_BACKUP_KEEP:-8}"
 
 mkdir -p "$DEST_DIR"
-file="$DEST_DIR/flowpulse-$(date +%Y-%m-%d_%H-%M).dump"
+file="$DEST_DIR/flowpulse_v_5_production-$(date +%Y-%m-%d_%H-%M-%S).dump"
 
 ssh -o BatchMode=yes -o ConnectTimeout=20 root@178.105.106.247 \
   "docker exec flowpulse_v_5-db pg_dump -U flowpulse -d flowpulse_v_5_production -Fc" \
@@ -24,7 +26,10 @@ mv "$file.partial" "$file"
 chmod 600 "$file"
 
 # Tiene solo gli ultimi $KEEP backup.
-ls -1t "$DEST_DIR"/flowpulse-*.dump | tail -n +$((KEEP + 1)) | while read -r old; do rm -f "$old"; done
+find "$DEST_DIR" -maxdepth 1 -type f -name '*.dump' -print0 \
+  | xargs -0 ls -1t \
+  | tail -n +$((KEEP + 1)) \
+  | while IFS= read -r old; do rm -f "$old"; done
 
-(cd "$DEST_DIR" && shasum -a 256 flowpulse-*.dump > SHA256SUMS.txt)
+(cd "$DEST_DIR" && shasum -a 256 ./*.dump > SHA256SUMS.txt)
 echo "Backup salvato in $file ($(du -h "$file" | cut -f1))"

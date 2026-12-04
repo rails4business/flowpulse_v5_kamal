@@ -1,0 +1,205 @@
+---
+titolo: 'FlowPulse — Node di sistema, progetti e contenuti: roadmap generale'
+descrizione: |-
+  Una sola fonte di verità locale: `backup_docs_flowpulse_5/` (repo privata) con
+  `database_content_node_resources/flowpulse/` (nodi, mappe, contenuti, profili, luoghi), `docs/` e
+  `database_dumps/`. Si dice solo locale e produzione. Si lavora sui file (spesso con l'AI), `dati:sync` li porta
+  in config/ e nel DB locale; la mappa li risalva con un pulsante. Obiettivo finale: l'app legge dal DB e si modifica sia in locale sia in produzione, con sincronizzazione e conflitti segnalati.
+
+  Piano di lavoro dettagliato: `backup_docs_flowpulse_5/docs/piano_fonte_di_verita_locale.md`.
+  Ogni step secondo `docs_rails4b/protocollo.md`.
+steps:
+- id: 01_struttura_cartelle
+  titolo: Definire la struttura canonica delle cartelle
+  descrizione: 'Proporre l''albero locale per FlowPulse, GeneraImpresa, imprenditori
+    e progetti e stabilire dove collocare Node YAML, Content Markdown e configurazioni.
+    Risultato verificabile: struttura ed esempi minimi approvati prima degli spostamenti.'
+  sessioni:
+  - inizio: '2026-12-03T11:08:55+01:00'
+    fine: '2026-12-03T11:08:58+01:00'
+    note: ''
+  - inizio: '2026-12-03T11:25:13+01:00'
+    fine: '2026-12-03T11:25:15+01:00'
+    note: ''
+  concluso_il: '2026-12-03T11:27:39+01:00'
+- id: 02_classificazione_sorgenti
+  titolo: Classificare i Node e Content locali esistenti
+  descrizione: Classificare config/nodes.yml e le aree pertinenti di config/data,
+    indicando lettori, duplicazioni, destinazione proposta e casi ambigui. Non estendere
+    il censimento a database, ruoli o deploy. Nessuno spostamento in questo step.
+  sessioni:
+  - inizio: '2026-12-03T11:29:35+01:00'
+    fine: '2026-12-03T11:29:37+01:00'
+    note: ''
+  - inizio: '2026-12-03T11:29:39+01:00'
+    fine: '2026-12-03T11:29:40+01:00'
+    note: ''
+  concluso_il: '2026-12-03T11:29:43+01:00'
+- id: 03_copia_iniziale_fonte_locale
+  titolo: Copia iniziale nella fonte di verità locale
+  descrizione: |-
+    Copiare (senza toccare config/) in `backup_docs_flowpulse_5/database_content_node_resources/flowpulse/`: `nodes.yml` generale; progetti generali sotto
+    `flowpulse/` (posturacorretta, percorso-integrato, rails4business, ilgiardinodelcorpo, cantachetipassa,
+    impegno, calendario-contadino, insideadventure); `generaimpresa/contents/`; brand personali sotto
+    `generaimpresa/markpostura/` (markpostura, radioestesia, igieneposturale, corpoecoscienza, svuotamente).
+    Risorse condivise in `flowpulse/resources/`: `profiles.yml` (una voce per persona con `active_roles`:
+    ruolo, brand, place, stato) e `places.yml` (comuni = gruppi di luoghi: `group`, spazi con `parent`).
+    Originali in `resources/_originali/`, registro in `COPIA_LOG.md`.
+    Già eseguito il 2026-12-03 con script Ruby (build_backup.rb, active_roles.rb). Da verificare: struttura,
+    `profiles.yml`, `places.yml`.
+  sessioni: []
+  note: Concluso il 2026-12-03 su ordine di markpostura.
+  concluso_il: '2026-12-03T11:41:16+01:00'
+- id: 04_percorso_unico_dati_sync
+  titolo: Percorso unico e comando dati:sync
+  descrizione: "`LocalDataSource` (app/services/local_data_source.rb) conosce la cartella:
+    `FLOWPULSE_DATA_DIR`, default\r\n`../backup_docs_flowpulse_5/database_content_node_resources/flowpulse`.
+    Comandi (lib/tasks/dati.rake), solo in locale:\r\n- `bin/rails dati:status` →
+    per nodes/domains/metro_lines/metro_maps dice se cartella e config/ coincidono;\r\n-
+    `bin/rails dati:sync` → copia cartella → config/ (i file sostituiti vanno in `tmp/dati_sync/<data>/`),\r\n
+    \ poi importa nel DB locale nodi, domini, linee, mappe (stesso ordine di `deploy:sync_catalogs`).\r\nPonte:
+    l'app legge ancora config/*.yml mentre gira, e config/ viaggia col deploy.\r\nCodice
+    scritto e provato a mano il 2026-12-03 (vedi 04_percorso_unico_dati_sync/verifica_implementazione.md)."
+  sessioni:
+  - inizio: '2026-12-03T11:52:36+01:00'
+    fine: '2026-12-03T11:55:45+01:00'
+    note: ''
+  note: 'Siamo arrivati qui (2026-12-03): codice scritto, prossimo passo eseguire
+    bin/rails dati:status e bin/rails dati:sync.'
+  concluso_il: '2026-12-03T11:55:45+01:00'
+- id: 05_file_mappa_nella_cartella
+  titolo: File di mappa e domini nella cartella
+  descrizione: |-
+    Copiare `config/domains.yml`, `config/metro_lines.yml`, `config/metro_maps.yml` in `backup_docs_flowpulse_5/database_content_node_resources/flowpulse/`. Le posizioni
+    delle stazioni restano in `nodes.yml` (fase 1), già presente nella cartella dallo step precedente. Già
+    eseguito il 2026-12-03 (`cp -n -p`): i tre file copiati in questo step e `nodes.yml` sono identici a config/.
+  sessioni:
+  - inizio: '2026-12-03T13:22:22+01:00'
+    fine: '2026-12-03T13:22:24+01:00'
+    note: ''
+  note: Concluso il 2026-12-03 su ordine di markpostura.
+  concluso_il: '2026-12-03T13:22:24+01:00'
+- id: 06_pulsante_salva_fonte_locale
+  titolo: Pulsante "Salva nella fonte locale" nella mappa
+  descrizione: |-
+    Nella pagina `/flowpulse/rete/metropolitana/posturacorretta.org`, solo in locale: un riquadro con la data
+    generale dell'ultimo salvataggio, un avviso se il DB è cambiato dopo, e il pulsante che scrive DB → cartella
+    (e config/) usando `MetroCatalogExporter`. Mockup da approvare prima di implementare.
+  sessioni:
+  - inizio: '2026-12-03T13:23:05+01:00'
+    fine: '2026-12-03T13:23:10+01:00'
+    note: ''
+  concluso_il: '2026-12-03T13:23:10+01:00'
+- id: 07_verifica_mappa_posturacorretta
+  titolo: Verifica insieme su posturacorretta.org
+  descrizione: |-
+    `bin/rails dati:status`, `bin/rails dati:sync`; modifica di una stazione nei file (con l'AI) → sync → si
+    vede in mappa; ritocco dalla mappa → pulsante → file aggiornato. File, DB e mappa devono coincidere.
+  sessioni:
+  - inizio: '2026-12-03T14:39:37+01:00'
+    fine: '2026-12-03T15:20:13+01:00'
+    note: ''
+  concluso_il: '2026-12-03T15:20:13+01:00'
+- id: '08_dump_database'
+  titolo: Cartella dei dump del database
+  descrizione: |-
+    Creare `backup_docs_flowpulse_5/database_dumps/{locale,produzione}/`; spostare lì il dump di
+    `docs/backup/2026-11-23/`; comando per nuovi dump locale e produzione. I dump stanno nella repo privata.
+  sessioni:
+  - inizio: '2026-12-03T15:47:55+01:00'
+    fine: '2026-12-03T15:47:56+01:00'
+    note: ''
+  concluso_il: '2026-12-03T15:47:57+01:00'
+- id: '09_copia_docs'
+  titolo: Copia dei documenti
+  descrizione: |-
+    Copiare `docs/` e `docs_rails4b/` in `backup_docs_flowpulse_5/docs/` senza perdere la vecchia copia
+    parziale. Prima verificare cosa legge l'app da docs/ (ricerca mirata in app/ e lib/). Nessuna rimozione.
+  sessioni: []
+  concluso_il: '2026-12-03T16:06:14+01:00'
+- id: 10_repo_privata
+  titolo: Repo git privata della fonte locale
+  descrizione: |-
+    Inizializzare la repo per `backup_docs_flowpulse_5/` (docs, database_content_node_resources,
+    database_dumps). Creazione su GitHub e push solo su ordine esplicito.
+  sessioni: []
+  concluso_il: '2026-12-03T16:06:27+01:00'
+- id: 11_mappa_per_progetto
+  titolo: 'Fase 2A: formato della mappa nella cartella del progetto'
+  descrizione: |-
+    Definire e documentare lo schema versionato di `<progetto>/map/metro_map.yml` e `metro_lines.yml`.
+    Per `posturacorretta`: mappa, griglia e `placements` indicizzati per slug nel primo file; linee e ordine
+    delle stazioni nel secondo. Generare i nuovi file dai cataloghi attuali e confrontarli con YAML e database.
+    In questo step non rimuovere ancora `map_placements` da `nodes.yml` e non cambiare i lettori.
+  sessioni: []
+- id: 11b_import_mappa_per_progetto
+  titolo: 'Fase 2B: registro unico delle sorgenti e destinazioni'
+  descrizione: |-
+    Creare `database_content_node_resources/flowpulse/sources.yml`, registro di ogni sorgente mantenuta.
+    Per ciascuna voce indicare: percorso canonico nella fonte locale, copie attuali nell'app, lettore,
+    destinazione runtime (`database` oppure `file`), percorso runtime se resta un file, stato della migrazione
+    e regola di verifica. Censire prima i cataloghi usati da `app/` e `lib/`. Nessun lettore viene modificato
+    in questo step. Regola: una sola fonte canonica modificabile; le copie nell'app sono generate e non si
+    modificano direttamente.
+  sessioni: []
+- id: 11c_export_mappa_per_progetto
+  titolo: 'Fase 2C: mappa PosturaCorretta come migrazione pilota'
+  descrizione: |-
+    Rendere canonici `posturacorretta/map/metro_map.yml` e `metro_lines.yml`. Adeguare `LocalDataSource`,
+    `MetroMapCatalog`, `MetroLineCatalog`, `MetroCatalogExporter`, `dati:status`, `dati:sync` e il pulsante
+    della mappa: file canonici → copie generate sotto `config/data/projects/posturacorretta/map/` → model
+    esistenti `MetroMap`, `MetroMapPlacement`, `MetroLine`; database → file canonici per il salvataggio dalla
+    mappa. I vecchi cataloghi restano congelati durante la prova, ma non possono essere una seconda sorgente
+    attiva. Import ed export devono essere limitati al progetto/dominio e protetti da validazione, transazione,
+    checksum e copie di sicurezza.
+  sessioni: []
+- id: 11d_verifica_e_fine_vecchio_formato_mappa
+  titolo: 'Fase 2D: verifica della mappa e rimozione delle duplicazioni'
+  descrizione: |-
+    Su `posturacorretta.org`: modificare una posizione e una linea nei file di progetto, sincronizzare e
+    verificare la mappa; ritoccare dalla mappa, salvare nella fonte locale e confrontare file e database.
+    Verificare anche la copia di deploy. Solo dopo esito positivo in locale e un ordine umano esplicito,
+    togliere `map_placements` dal `nodes.yml` canonico e rimuovere i vecchi `metro_maps.yml` e
+    `metro_lines.yml` dalla fonte locale. Le copie generate nell'app restano finché servono al deploy e sono
+    registrate in `sources.yml`. Aggiornare lo stato della voce senza avviare altre migrazioni.
+  sessioni: []
+- id: 12_contenuti_md
+  titolo: Migrare i contenuti uno alla volta secondo il registro
+  descrizione: |-
+    Partendo da `sources.yml`, scegliere un solo gruppo di contenuti alla volta. Decidere se il runtime finale
+    è database o file; per i contenuti editoriali usare `<progetto>/contents/<slug-node>/<key>.md` con
+    intestazione per metadati, links e publications e testo sotto. Implementare import/export o copia runtime,
+    verificare locale e produzione, poi rimuovere soltanto le duplicazioni di quel gruppo con ordine umano.
+    Non fare migrazioni massive e non mantenere due sorgenti modificabili.
+  sessioni: []
+- id: 13_migrare_lettori_rimanenti
+  titolo: Migrare i lettori rimanenti uno alla volta
+  descrizione: |-
+    Usare `sources.yml` come coda di lavoro. Per ogni lettore (`node_catalog`, `home_course_catalog`,
+    `landing_line`, `domain` e altri censiti) scegliere il runtime finale: database oppure un unico file
+    stabile dentro l'app. Migrare e verificare un lettore alla volta in locale e produzione, aggiornare il
+    registro e soltanto dopo eliminare le sue vecchie duplicazioni. Questo step è prerequisito per consentire
+    modifiche affidabili in produzione.
+  sessioni: []
+- id: 14_produzione
+  titolo: Sincronizzazione locale ⇄ produzione con registro dei conflitti
+  descrizione: |-
+    Dopo la migrazione dei lettori, consentire modifiche sia in locale sia in produzione. Usare `sync_entries`
+    nei due database con chiave stabile e checksum dell'ultima sincronizzazione; creare un dump di produzione
+    prima di ogni invio; applicare automaticamente cambiamenti presenti da una sola parte e bloccare quelli
+    concorrenti in una pagina di conflitti. Dopo ogni sincronizzazione aggiornare la fonte locale. Solo quando
+    nessun lettore dipende più dalle copie di deploy, togliere `deploy:sync_catalogs` dal post-deploy. Nessun
+    collegamento alla produzione, deploy o trasferimento dati senza ordine esplicito.
+  sessioni: []
+- id: 15_fine_ponte_config
+  titolo: Chiusura del ponte e pulizia finale
+  descrizione: |-
+    Quando `sources.yml` non contiene più voci in stato ponte, verificare che ogni dato abbia una sola fonte
+    canonica e un solo runtime dichiarato. Con ordine umano esplicito rimuovere copie e comandi transitori,
+    inclusa la copia automatica verso i vecchi percorsi `config/`; conservare soltanto i file che devono
+    realmente viaggiare con l'app. Aggiornare documentazione e registro, senza cancellazioni massive non
+    verificate.
+  sessioni: []
+chiusura:
+  commit_push: false
+  deploy: false

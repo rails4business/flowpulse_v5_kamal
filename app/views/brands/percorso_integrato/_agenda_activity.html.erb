@@ -1,0 +1,15 @@
+<% calendar_entry = kind == "calendar-activity" %>
+<%= tag.li class: "pi-agenda-activity #{calendar_entry ? 'pi-agenda-line' : 'pi-agenda-activity--compact'}", data: percorso_integrato_activity_data(activity, kind: kind) do %>
+  <% if calendar_entry %>
+    <div class="pi-agenda-line-title">
+      <span class="pi-agenda-activity__title"><%= activity.fetch("titolo") %></span>
+      <% if local_assigns[:days].present? %><small class="pi-agenda-activity__meta">Ricorrenza: <%= days.join(", ") %></small><% end %>
+    </div>
+    <%= render "brands/percorso_integrato/agenda_line_fields", label: activity.fetch("titolo"), operator: activity.fetch("professionista"), location: activity.fetch("modalita") == "autonomia" ? "In autonomia" : "Centro", editable: true %>
+  <% else %>
+    <span class="pi-sheet-week__box" aria-hidden="true"></span>
+    <span class="pi-agenda-activity__title"><%= activity.fetch("titolo") %></span>
+    <small class="pi-agenda-activity__meta"><%= activity.fetch("modalita") == "autonomia" ? "In autonomia" : "Con professionista" %></small>
+    <small class="pi-agenda-activity__meta"><%= activity.fetch("aree").map { |area| sheet.fetch("aree").fetch(area) }.join(", ") %></small>
+  <% end %>
+<% end %>

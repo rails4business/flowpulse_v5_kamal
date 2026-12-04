@@ -1,6 +1,6 @@
 <%
   available_parts = [
-    { slug: "intro", label: "Inizia con PosturaCorretta" },
+    { slug: "intro", label: "Inizia il percorso" },
     { slug: "recupero-massaggio", label: "Recupero e terapie manuali" },
     { slug: "movimento-allenamento", label: "Movimento e allenamento" },
     { slug: "mente", label: "Mente e aspetti emotivi e mentali" },
@@ -11,11 +11,15 @@
   show_navigation = local_assigns.fetch(:show_navigation, true)
   education_label = @posturacorretta_education_node&.public_navigation_label || "Percorso educativo"
   intro_sessions = [
-    { course: Node.find_by(slug: "corso-introduzione-al-percorso-integrato"), course_slug: "introduzione-percorso-integrato-posturacorretta", course_title: "Inizia il percorso", lesson: Node.find_by(slug: "introduzione-al-percorso-integrato"), lesson_title: "Lezione · Inizia il percorso", station: Posturacorretta::HomeJourney::STATIONS.find { |item| item.fetch("slug") == "introduzione-al-percorso-integrato" } },
-    { course: Node.find_by(slug: "corso-la-prima-settimana-con-posturacorretta"), course_slug: "inizia-con-posturacorretta", course_title: "La prima settimana con PosturaCorretta", lesson: Node.find_by(slug: "la-prima-settimana-con-posturacorretta"), lesson_title: "Lezione · La prima settimana con PosturaCorretta", station: Posturacorretta::HomeJourney::STATIONS.find { |item| item.fetch("slug") == "la-prima-settimana-con-posturacorretta" } },
+    { course: Node.find_by(slug: "corso-introduzione-al-percorso-integrato"), course_slug: "introduzione-percorso-integrato-posturacorretta", course_title: "Il Percorso Integrato per la salute", lesson: Node.find_by(slug: "introduzione-al-percorso-integrato"), lesson_title: "Lezione · Inizia il tuo percorso integrato multidisciplinare", station: Posturacorretta::HomeJourney::STATIONS.find { |item| item.fetch("slug") == "introduzione-al-percorso-integrato" } },
     { course: Node.find_by(slug: "postura-e-fisiologia"), course_slug: "postura-e-fisiologia", course_title: "Postura e fisiologia", lesson: Node.find_by(slug: "introduzione-postura-e-fisiologia"), lesson_title: "Introduzione a Postura e fisiologia", station: Posturacorretta::HomeJourney::STATIONS.find { |item| item.fetch("slug") == "introduzione-postura-e-fisiologia" } }
   ]
 %>
+<%# Il <title> diventa il nome suggerito dal browser quando si salva la pagina in PDF. %>
+<% unless content_for?(:title) %>
+  <% selected_label = available_parts.find { |part| part.fetch(:slug) == selected_part }&.fetch(:label) %>
+  <% content_for :title, ["PosturaCorretta", selected_label].compact.join(" - ") %>
+<% end %>
 
 <div class="pc-landing-home">
   <% if show_navigation %>
@@ -39,7 +43,7 @@
         <p>Salute perfetta con PosturaCorretta</p>
         <h2>Con le metodiche posturali impara a conoscere come funziona il tuo corpo e come riattivare la tua fisiologia.</h2>
      <div class="pc-intro-actions">
-        <%= link_to "Inizia", posturacorretta_postura_recupero_path(tappa: "introduzione-al-percorso-integrato", tab: "online"), class: "pc-landing-primary-action" %>
+        <%= link_to "Inizia", posturacorretta_course_node_path(intro_sessions.first.fetch(:course), fallback_slug: intro_sessions.first.fetch(:course_slug)), class: "pc-landing-primary-action" %>
         <%= link_to "Scopri di più", posturacorretta_course_chapter_path(corso: "inizia-con-posturacorretta", capitolo: "come-si-affronta-il-programma"), class: "pc-landing-secondary-action" %>
       </div>
         <!--p>.</p-->
@@ -55,10 +59,14 @@
 
       <% intro_groups = intro_sessions.map do |session|
         station_slug = session.fetch(:station).fetch("slug")
+        # Una riga per ogni lezione figlia diretta del corso (es. 1.1 test, 1.2 introduzione); i corsi successivi sono annidati sotto le lezioni.
+        lesson_nodes = session.fetch(:course)&.children&.where(view_type: "course_lesson")&.order(:position, :id).to_a
+        lessons = lesson_nodes.map { |lesson| { title: lesson.title, path: posturacorretta_postura_recupero_path(tappa: lesson.slug, tab: "online") } }
+        lessons = [{ title: session.fetch(:lesson)&.title || session.fetch(:lesson_title), path: posturacorretta_postura_recupero_path(tappa: session.fetch(:lesson)&.slug || station_slug, tab: "online") }] if lessons.empty?
         {
           course_title: session.fetch(:course)&.title || session.fetch(:course_title),
           course_path: posturacorretta_course_node_path(session.fetch(:course), fallback_slug: session.fetch(:course_slug)),
-          lessons: [{ title: session.fetch(:lesson)&.title || session.fetch(:lesson_title), path: posturacorretta_postura_recupero_path(tappa: session.fetch(:lesson)&.slug || station_slug, tab: "online") }]
+          lessons: lessons
         }
       end %>
       <%= render "nodes/posturacorretta_home/program_sheet", groups: intro_groups, label: "Inizia il programma" %>

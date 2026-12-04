@@ -114,7 +114,7 @@ class Node < ApplicationRecord
   # Titolo breve per mappe e spazi stretti: senza "Lezione · " e senza la parte dopo i due punti
   # ("Catena AM · Flessione: postura del riposo…" → "Catena AM · Flessione").
   def short_title
-    title.delete_prefix("Lezione · ").split(":").first.strip
+    title.sub(/\ALezione(?: \d+)? · /, "").split(":").first.strip
   end
 
   def public_navigation_label

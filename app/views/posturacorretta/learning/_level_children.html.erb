@@ -1,0 +1,33 @@
+<%# Elenco dei figli di un livello, uguale nelle pagine di corso (le sue lezioni) e di lezione (i suoi contenuti).
+    level: livello dei figli ("lezione" viola, "contenuto" verde). items: [{ label:, title:, path:, status: :done/:next/:todo, meta: }].
+    Senza path la riga non è cliccabile (es. contenuto non ancora pubblicato). action: { label:, path: } facoltativo accanto al titolo. %>
+<% level = local_assigns.fetch(:level) %>
+<% items = local_assigns.fetch(:items) %>
+<section id="<%= local_assigns[:anchor] %>" class="pc-children is-<%= level %>" aria-labelledby="pc-children-<%= level %>">
+  <p class="pc-children__eyebrow"><%= local_assigns.fetch(:eyebrow) %></p>
+  <div class="pc-children__head">
+    <h2 id="pc-children-<%= level %>" class="pc-children__title"><%= local_assigns.fetch(:title) %></h2>
+    <% if (action = local_assigns[:action]) %><%= link_to action.fetch(:label), action.fetch(:path), class: "pc-children__action" %><% end %>
+  </div>
+  <% if local_assigns[:intro].present? %><p class="pc-children__intro"><%= local_assigns[:intro] %></p><% end %>
+  <% if items.any? %>
+    <ol class="pc-children__list">
+      <% items.each do |item| %>
+        <% status = item.fetch(:status, :todo) %>
+        <li>
+          <%= content_tag(item[:path] ? :a : :div, href: item[:path], class: "pc-children__row is-#{status} #{'is-static' unless item[:path]}") do %>
+            <span class="pc-children__status" aria-hidden="true"><%= { done: "✓", next: "▶", todo: "" }.fetch(status) %></span>
+            <span class="pc-children__text">
+              <small><%= item.fetch(:label) %></small>
+              <strong><%= item.fetch(:title) %></strong>
+            </span>
+            <% if item[:meta].present? %><span class="pc-children__meta"><%= item[:meta] %></span><% end %>
+            <% if item[:path] %><span class="pc-children__arrow" aria-hidden="true">→</span><% end %>
+          <% end %>
+        </li>
+      <% end %>
+    </ol>
+  <% else %>
+    <p class="pc-children__empty"><%= local_assigns.fetch(:empty_text) %></p>
+  <% end %>
+</section>

@@ -24,6 +24,19 @@ module Admin
       @metro_lines = MetroLine.where(domain: @domain).includes(:start_node, :end_node).order(:title)
       @bridges = @root_node.self_and_descendants.where(view_type: HIDDEN_BRIDGE_TYPES).where.not(link_node_id: nil).includes(:parent, :link_node).order(:title)
       @metro_graph = build_graph
+      @local_source = LocalDataSource.new if local_source_enabled?
+    end
+
+    # Solo in locale: DB della mappa + config/ → config/ e cartella della fonte di verità.
+    def save_local_source
+      domain = selected_domain
+      raise ArgumentError, "La fonte locale si salva soltanto in locale" unless local_source_enabled?
+
+      result = LocalDataSource.new.save_from_database!
+      changed = result.copied.presence&.join(", ") || "nessun file cambiato"
+      redirect_to flowpulse_metro_map_path(hostname: domain.display_hostname), notice: "Fonte locale salvata: #{changed}."
+    rescue LocalDataSource::UnsyncedFolderError, ArgumentError, ActiveRecord::RecordNotFound => error
+      redirect_to flowpulse_metro_map_path(hostname: params[:hostname]), alert: error.message
     end
 
     def create_bridge
@@ -174,6 +187,10 @@ module Admin
     end
 
     private
+
+      def local_source_enabled?
+        Rails.env.development? && LocalDataSource.available?
+      end
 
       def selected_domain
         domain = Domain.find_for_host(params[:hostname])&.canonical_domain_record

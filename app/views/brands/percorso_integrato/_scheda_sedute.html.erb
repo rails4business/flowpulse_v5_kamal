@@ -1,22 +1,12 @@
-<%# Elenco delle sedute di una scheda: data, ambito, professionista, dove, cosa. %>
 <% if sedute.any? %>
   <ol class="pi-sheet-sessions">
     <% sedute.each do |seduta| %>
-      <% color = color_for.(seduta.fetch("ambito")) %>
-      <li class="pi-sheet-session">
-        <p class="pi-sheet-session__date"><%= format_date.(seduta.fetch("data")) %></p>
-        <div>
-          <p class="pi-sheet-session__head">
-            <span class="size-3 rounded-full <%= color[:dot] %>" aria-hidden="true"></span>
-            <span class="font-black"><%= seduta.fetch("professionista") %></span>
-            <span class="text-slate-500">· <%= seduta.fetch("dove") %></span>
-            <span class="sr-only">(<%= ambiti.fetch(seduta.fetch("ambito")).fetch("etichetta") %>)</span>
-          </p>
-          <p class="pi-sheet-session__what"><%= seduta.fetch("cosa") %></p>
-        </div>
-      </li>
+      <%= tag.li class: "pi-sheet-session pi-agenda-line", data: percorso_integrato_activity_data(seduta.fetch("attivita"), kind: local_assigns.fetch(:kind, "calendar-session")) do %>
+        <div class="pi-agenda-line-title"><%= seduta.fetch("cosa") %></div>
+        <%= render "brands/percorso_integrato/agenda_line_fields", label: seduta.fetch("cosa"), date: seduta.fetch("data"), operator: seduta.fetch("professionista"), location: seduta.fetch("dove") %>
+      <% end %>
     <% end %>
   </ol>
 <% else %>
-  <p class="mt-4 rounded-xl border border-dashed border-slate-300 p-4 text-sm text-slate-500">Nessuna seduta in questo ambito.</p>
+  <p class="mt-4 text-sm text-slate-500">Nessuna seduta in questo ambito.</p>
 <% end %>

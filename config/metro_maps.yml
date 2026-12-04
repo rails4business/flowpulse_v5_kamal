@@ -6,6 +6,7 @@ default: &default
       # Tabella delle lezioni: sessioni sulle colonne, slot sulle righe (coordinate della mappa).
       grid:
         column_label: Sessione
+        empty_label: Slot vuoto
         first_x: 476
         column_step: 170
         rows:

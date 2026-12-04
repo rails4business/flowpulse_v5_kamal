@@ -1,11 +1,31 @@
-# Backup del database di produzione
+# Dump dei database locale e di produzione
 
-Ogni lunedì alle 9:00 il Mac scarica un backup del database di produzione in
-`~/Documents/Backups/flowpulse/` e tiene gli ultimi 8 (due mesi).
+I dump PostgreSQL sono conservati nella repository privata dei dati:
+
+- locale: `backup_docs_flowpulse_5/database_dumps/locale/`;
+- produzione: `backup_docs_flowpulse_5/database_dumps/produzione/`.
+
+Ogni comando verifica il dump con `pg_restore --list`, applica permessi `600`, aggiorna
+`SHA256SUMS.txt` e tiene gli ultimi 8 dump della rispettiva area. La cartella radice può essere
+sovrascritta con `FLOWPULSE_BACKUP_DIR`.
+
+## Dump locale
+
+```bash
+bin/backup_local_db
+```
+
+Il comando usa gli stessi valori predefiniti di `config/database.yml` e accetta `DB_NAME`, `DB_HOST`,
+`DB_PORT`, `DB_USERNAME` e `POSTGRES_PASSWORD`.
+
+## Dump di produzione
+
+Ogni lunedì alle 9:00 il Mac scarica un dump del database di produzione e tiene gli ultimi 8
+(due mesi).
 
 - Script: `bin/backup_production_db`. Automatizza la procedura fatta a mano il 29 ottobre 2026:
   `ssh` + `pg_dump` nel container `flowpulse_v_5-db`, verifica con `pg_restore --list`, permessi
-  `600` e `SHA256SUMS.txt` aggiornato.
+  `600` e checksum aggiornato.
 - Pianificazione: `config/launchd/net.flowpulse.backup-db.plist`.
 - Log: `/tmp/flowpulse-backup-db.log`.
 
@@ -36,7 +56,7 @@ launchctl load ~/Library/LaunchAgents/net.flowpulse.backup-db.plist
 
 ```bash
 createdb flowpulse_restore
-pg_restore --no-owner --dbname=flowpulse_restore ~/Documents/Backups/flowpulse/<file>.dump
+pg_restore --no-owner --dbname=flowpulse_restore ../backup_docs_flowpulse_5/database_dumps/<ambiente>/<file>.dump
 ```
 
 ## Non compreso

@@ -1,0 +1,21 @@
+<%# Navigazione in fondo al riquadro, uguale per corso, lezione e contenuto: precedente e successivo dello stesso livello.
+    previous / next: { label: "Corso 1", title:, path: } oppure nil. %>
+<% level = local_assigns.fetch(:level) %>
+<% previous_item = local_assigns[:previous] %>
+<% next_item = local_assigns[:next] %>
+<% if previous_item || next_item %>
+  <nav class="pc-level-pager is-<%= level %>" aria-label="Naviga tra <%= { "corso" => "i corsi", "lezione" => "le lezioni", "contenuto" => "i contenuti" }.fetch(level) %>">
+    <% if previous_item %>
+      <%= link_to previous_item.fetch(:path), class: "pc-level-pager__link is-previous" do %>
+        <small>← Precedente · <%= previous_item.fetch(:label) %></small><strong><%= previous_item.fetch(:title) %></strong>
+      <% end %>
+    <% else %>
+      <span></span>
+    <% end %>
+    <% if next_item %>
+      <%= link_to next_item.fetch(:path), class: "pc-level-pager__link is-next" do %>
+        <small>Successivo · <%= next_item.fetch(:label) %> →</small><strong><%= next_item.fetch(:title) %></strong>
+      <% end %>
+    <% end %>
+  </nav>
+<% end %>

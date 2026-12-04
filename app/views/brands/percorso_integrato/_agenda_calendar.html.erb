@@ -1,0 +1,40 @@
+<%# Calendario per voce di programma: una riga per ogni seduta prevista (con data o da fissare);
+    le voci senza sedute mostrano le attività da fare in autonomia con i giorni della settimana. %>
+<% agenda.professionals.each do |pro| %>
+  <% agenda.plans_for(pro).each do |plan| %>
+    <% slots = agenda.slots_for(plan) %>
+    <% first_activity = plan.fetch("attivita").first %>
+    <section class="pi-agenda-voice" data-sheet-agenda-target="group" aria-labelledby="pi-voice-<%= pro.fetch('id') %>-<%= plan.fetch('id') %>">
+      <h3 id="pi-voice-<%= pro.fetch('id') %>-<%= plan.fetch('id') %>" class="pi-agenda-voice__title">
+        <span class="pi-agenda-dot <%= color_for.(first_activity.fetch("ambito")).fetch(:dot) %>" aria-hidden="true"></span>
+        <%= plan.fetch("titolo") %><% if plan["quantita"] %> <span class="pi-agenda-voice__count">· <%= slots.count(&:present?) %> di <%= plan["quantita"] %> fissate</span><% end %>
+      </h3>
+      <p class="pi-agenda-voice__meta">con <%= pro.fetch("nome") %> · <%= plan.fetch("luogo") %></p>
+      <% if slots.any? %>
+        <div class="pi-agenda-line-head" aria-hidden="true"><span>Seduta · cosa si fa</span><span>Data</span><span>Operatore</span><span>Dove</span></div>
+        <ol class="pi-sheet-sessions">
+          <% slots.each_with_index do |seduta, index| %>
+            <% if seduta %>
+              <%= tag.li class: "pi-sheet-session pi-agenda-line #{'is-past' if Date.iso8601(seduta.fetch('data')) < Date.current}", data: percorso_integrato_activity_data(seduta.fetch("attivita"), kind: "calendar-session") do %>
+                <div class="pi-agenda-line-title"><span class="pi-agenda-slot__n"><%= index + 1 %></span><%= seduta.fetch("cosa") %></div>
+                <%= render "brands/percorso_integrato/agenda_line_fields", label: seduta.fetch("cosa"), date: seduta.fetch("data"), operator: seduta.fetch("professionista"), location: seduta.fetch("dove") %>
+              <% end %>
+            <% else %>
+              <% label = "#{plan.fetch('titolo')} #{index + 1}" %>
+              <%= tag.li class: "pi-sheet-session pi-agenda-line is-open", data: percorso_integrato_activity_data(first_activity, kind: "calendar-slot") do %>
+                <div class="pi-agenda-line-title"><span class="pi-agenda-slot__n"><%= index + 1 %></span><span class="pi-agenda-slot__open">Da fissare</span></div>
+                <%= render "brands/percorso_integrato/agenda_line_fields", label: label, operator: pro.fetch("nome"), location: plan.fetch("luogo"), editable: true %>
+              <% end %>
+            <% end %>
+          <% end %>
+        </ol>
+      <% else %>
+        <ul class="pi-agenda-undated">
+          <% plan.fetch("attivita").each do |activity| %>
+            <%= render "brands/percorso_integrato/agenda_activity", activity: activity, kind: "calendar-activity", days: agenda.weekdays_for(activity), sheet: sheet, ambiti: ambiti, color_for: color_for %>
+          <% end %>
+        </ul>
+      <% end %>
+    </section>
+  <% end %>
+<% end %>

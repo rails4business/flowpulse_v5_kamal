@@ -1,0 +1,12 @@
+<%# Riquadro azione del livello, stessa forma su corso (blu, Iscrizione), lezione (viola, Partecipazione) e contenuto
+    (verde, Presa visione). Si usa come layout: render layout: "posturacorretta/learning/level_action", locals: {...} do … end %>
+<% level = local_assigns.fetch(:level) %>
+<section class="pc-level-action is-<%= level %>" aria-label="<%= local_assigns.fetch(:title) %>">
+  <div class="pc-level-action__head">
+    <p class="pc-level-action__title"><%= local_assigns.fetch(:title) %></p>
+    <% if local_assigns[:status].present? %>
+      <span class="pc-level-action__status <%= 'is-done' if local_assigns[:status_done] %>"><span aria-hidden="true"><%= local_assigns[:status_done] ? "✓" : "○" %></span><%= local_assigns[:status] %></span>
+    <% end %>
+  </div>
+  <div class="pc-level-action__body"><%= yield %></div>
+</section>

@@ -51,14 +51,32 @@ presa_in_carico:
       Verifica dopo un mese.
 
 professionisti:
-  - nome: "Laura Fisioterapista"
+  - id: laura
+    nome: "Laura Fisioterapista"
     ruolo: "Fisioterapista"
     ambito: patologia
     visita:
       data: "2026-11-10"
       note: "Valutazione della mobilità lombare e del bacino; test di flessione e rotazione."
     programma: "Quattro sedute settimanali di terapia manuale ed esercizio guidato; esercizi di mobilità da fare a casa."
-  - nome: "Paolo Insegnante"
+    # Voci del programma: titolo senza numero; quantita = quante sedute vanno fissate nel calendario
+    # (le sedute della voce sono quelle con una delle sue attivita). Senza quantita la voce è da fare in autonomia.
+    voci_programma:
+      - id: fisioterapia
+        titolo: "Sedute di fisioterapia"
+        quantita: 4
+        attivita: [terapia-guidata]
+        luogo: "Centro Esempio, Cesena"
+      - id: scheda-esercizi
+        titolo: "Scheda esercizi"
+        attivita: [mobilita, respirazione]
+        luogo: "In autonomia"
+      - id: autonomia
+        titolo: "Programma in autonomia"
+        attivita: [camminata-30, camminata-45]
+        luogo: "In autonomia"
+  - id: paolo
+    nome: "Paolo Insegnante"
     ruolo: "Insegnante PosturaCorretta"
     ambito: educazione
     visita:
@@ -66,48 +84,121 @@ professionisti:
       note: "Colloquio iniziale: abitudini al lavoro, pause, posizione alla scrivania."
     programma: "Corso online \"La prima settimana con PosturaCorretta\" e due lezioni di igiene posturale."
 
+    voci_programma:
+      - id: lezioni
+        titolo: "Lezioni di igiene posturale"
+        quantita: 2
+        attivita: [igiene-posturale]
+        luogo: "Centro Esempio, Cesena"
+      - id: corso
+        titolo: "Corso online"
+        attivita: [corso-online]
+        luogo: "Online"
+      - id: autonomia
+        titolo: "Programma in autonomia"
+        attivita: [pause]
+        luogo: "In autonomia"
+
 sedute:
-  - data: "2026-11-10"
+  - attivita_id: terapia-guidata
+    data: "2026-11-10"
     ambito: patologia
     professionista: "Laura Fisioterapista"
     dove: "Centro Esempio, Cesena"
     cosa: "Prima seduta: valutazione e mobilizzazione del bacino."
-  - data: "2026-11-12"
-    ambito: educazione
-    professionista: "Paolo Insegnante"
-    dove: "Online"
-    cosa: "Colloquio iniziale e impostazione del corso online."
-  - data: "2026-11-17"
+  - attivita_id: terapia-guidata
+    data: "2026-11-17"
     ambito: patologia
     professionista: "Laura Fisioterapista"
     dove: "Centro Esempio, Cesena"
     cosa: "Terapia manuale lombare; esercizi di respirazione e mobilità."
-  - data: "2026-11-19"
+  - attivita_id: igiene-posturale
+    data: "2026-11-19"
     ambito: educazione
     professionista: "Paolo Insegnante"
     dove: "Centro Esempio, Cesena"
     cosa: "Lezione di igiene posturale: la posizione seduta e le pause."
-  - data: "2026-11-24"
+  - attivita_id: terapia-guidata
+    data: "2026-11-24"
     ambito: patologia
     professionista: "Laura Fisioterapista"
     dove: "Centro Esempio, Cesena"
     cosa: "Esercizio guidato di stabilità; verifica degli esercizi a casa."
+  - attivita_id: terapia-guidata
+    data: "2026-12-01"
+    ambito: patologia
+    professionista: "Laura Fisioterapista"
+    dove: "Centro Esempio, Cesena"
+    cosa: "Verifica del programma di esercizi."
+  # La seconda lezione di igiene posturale non ha ancora una data: nel calendario resta "da fissare".
 
 autonomia:
   ripetizione: settimanale
   note: "Da ripetere ogni settimana fino alla verifica; adattare se compare dolore."
   settimana:
     - giorno: "Lunedì"
-      attivita: ["Esercizi di mobilità del bacino · 10 min", "Pausa in piedi ogni ora al lavoro"]
+      attivita: [mobilita, pause]
     - giorno: "Martedì"
-      attivita: ["Capitolo del corso online · 10 min"]
+      attivita: [corso-online]
     - giorno: "Mercoledì"
-      attivita: ["Esercizi di mobilità del bacino · 10 min", "Camminata · 30 min"]
+      attivita: [mobilita, camminata-30]
     - giorno: "Giovedì"
-      attivita: ["Capitolo del corso online · 10 min"]
+      attivita: [corso-online]
     - giorno: "Venerdì"
-      attivita: ["Esercizi di mobilità del bacino · 10 min", "Pausa in piedi ogni ora al lavoro"]
+      attivita: [mobilita, pause]
     - giorno: "Sabato"
-      attivita: ["Camminata · 45 min"]
+      attivita: [camminata-45]
     - giorno: "Domenica"
-      attivita: ["Riposo e respirazione · 5 min"]
+      attivita: [respirazione]
+
+# Attività comuni alle proposte dei professionisti e al calendario.
+# I nomi delle persone e le indicazioni sono soltanto quelli della scheda di fantasia.
+attivita:
+  - id: terapia-guidata
+    professionista_id: laura
+    titolo: "Terapia manuale ed esercizio guidato"
+    modalita: professionista
+    ambito: patologia
+    aree: [recupero, movimento]
+  - id: igiene-posturale
+    professionista_id: paolo
+    titolo: "Igiene posturale e abitudini quotidiane"
+    modalita: professionista
+    ambito: educazione
+    aree: [movimento]
+  - id: mobilita
+    professionista_id: laura
+    titolo: "Esercizi di mobilità del bacino · 10 min"
+    modalita: autonomia
+    ambito: patologia
+    aree: [movimento]
+  - id: pause
+    professionista_id: paolo
+    titolo: "Pausa in piedi ogni ora al lavoro"
+    modalita: autonomia
+    ambito: educazione
+    aree: [movimento]
+  - id: corso-online
+    professionista_id: paolo
+    titolo: "Capitolo del corso online · 10 min"
+    modalita: autonomia
+    ambito: educazione
+    aree: [ascolto]
+  - id: camminata-30
+    professionista_id: laura
+    titolo: "Camminata · 30 min"
+    modalita: autonomia
+    ambito: benessere
+    aree: [movimento]
+  - id: camminata-45
+    professionista_id: laura
+    titolo: "Camminata · 45 min"
+    modalita: autonomia
+    ambito: benessere
+    aree: [movimento]
+  - id: respirazione
+    professionista_id: laura
+    titolo: "Riposo e respirazione · 5 min"
+    modalita: autonomia
+    ambito: benessere
+    aree: [recupero, ascolto]

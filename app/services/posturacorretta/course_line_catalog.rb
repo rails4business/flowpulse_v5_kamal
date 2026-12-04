@@ -3,7 +3,7 @@ module Posturacorretta
     GROUP_SLUG = "linee-percorso-posturacorretta"
 
     DEFINITIONS = [
-      { slug: "inizia-con-posturacorretta", title: "Inizia con PosturaCorretta", area: "Introduzione", courses: %w[corso-introduzione-al-percorso-integrato corso-la-prima-settimana-con-posturacorretta postura-e-fisiologia] },
+      { slug: "inizia-con-posturacorretta", title: "Inizia il percorso", area: "Introduzione", courses: %w[corso-introduzione-al-percorso-integrato postura-e-fisiologia] },
       { slug: "area-massaggio-terapie-manuali-tecniche-corporee", title: "Recupero e terapie manuali", area: "Percorso educativo", courses: %w[igiene-posturale principi-di-fisioterapia biomeccanica-comportamentale-gds principi-di-osteopatia introduzione-al-metodo-corpo-e-coscienza introduzione-alla-kinesiologia-applicata altre-metodiche-posturali] },
       { slug: "area-movimento-postura-attivita-motoria", title: "Movimento e allenamento", area: "Percorso educativo", courses: %w[rinforzo-muscolare sequenza-kinesiologia cinque-tibetani otto-pezzi-di-brocato sequenza-yoga sviluppo-movimento-bambini-dns animal-flow movimenti-arcaici capoeira tai-chi] },
       { slug: "area-mente-postura-ascolto-consapevolezza", title: "Mente, emozioni e consapevolezza", area: "Percorso educativo", courses: %w[morfopsicologia human-design caycedo-sofrologia corso-corpo-e-coscienza yoga-nozioni-avanzate su-wen siamo-fatti-di-parole potere-delle-storie efficacia-personale viaggio-dell-eroe medicina-del-suono teatro corso-il-giardino-del-corpo bagno-di-foresta viaggio-sonoro] },

@@ -1,38 +1,74 @@
 <% lesson_node = local_assigns.fetch(:lesson_node) %>
 <% chapters = local_assigns.fetch(:chapters, []) %>
+<%
+  course_node = lesson_node.parent
+  line_node = lesson_node.self_and_ancestors.find(&:course_line?)
+  course_number = (line_node&.ordered_line_nodes&.index(course_node) || 0) + 1
+  lesson_number = (course_node.children.where(view_type: "course_lesson").order(:position, :id).index(lesson_node) || 0) + 1
+%>
 
 <section class="mb-5 overflow-hidden rounded-xl border border-violet-200 bg-white" aria-labelledby="journey-lesson-title">
-  <header class="border-b border-violet-100 bg-violet-50/60 p-5 sm:p-7">
-    <div class="flex flex-wrap items-center gap-2"><span class="text-[11px] font-black uppercase tracking-[.14em] text-violet-700">Lezione</span><span class="text-[10px] font-bold uppercase tracking-wide text-slate-500"><%= lesson_node.status %></span></div>
-    <h2 id="journey-lesson-title" class="mt-2 text-2xl font-semibold tracking-tight text-slate-950"><%= lesson_node.title.delete_prefix("Lezione · ") %></h2>
-    <% if lesson_node.description.present? %><p class="mt-2 max-w-3xl text-sm leading-6 text-slate-600"><%= lesson_node.description %></p><% end %>
-  </header>
+  <div class="border-b border-violet-100 bg-violet-50/40 p-5 sm:p-7">
+    <%= render "posturacorretta/learning/level_header",
+      level: "lezione",
+      trail: [[line_node&.title, (posturacorretta_line_sheet_path(line_node) if line_node)], ["Corso #{course_number}", posturacorretta_course_node_path(course_node)]].select(&:first),
+      label: "Lezione #{course_number}.#{lesson_number}",
+      title: lesson_node.title.sub(/\ALezione(?: \d+)? · /, ""),
+      title_id: "journey-lesson-title",
+      description: lesson_node.description %>
+  </div>
 
-  <div class="border-t border-slate-200 p-5 sm:p-7">
-    <p class="mb-3 text-xs font-black uppercase tracking-[.12em] text-slate-500">Dati della lezione</p>
-    <div class="overflow-x-auto">
-      <div class="pc-lesson-session-row grid min-w-[42rem] grid-cols-[minmax(14rem,2.3fr)_minmax(6rem,.8fr)_minmax(5rem,.7fr)_minmax(6rem,.8fr)_minmax(5rem,.7fr)] border border-slate-300 text-xs">
-        <% ["Lezione", "Data e ora", "Centro", "Insegnante", "Firma"].each { |label| %><span class="border-b border-r border-slate-200 bg-slate-50 px-3 py-2 font-black uppercase tracking-wide text-slate-500 last:border-r-0"><%= label %></span><% } %>
-        <strong class="border-r border-slate-200 px-3 py-4 text-sm text-slate-900"><%= lesson_node.short_title %></strong>
-        <span class="border-r border-slate-200 px-3 py-4"></span><span class="border-r border-slate-200 px-3 py-4"></span><span class="border-r border-slate-200 px-3 py-4"></span><span class="px-3 py-4"></span>
-      </div>
-    </div>
+  <div class="px-5 pb-5 sm:px-7 sm:pb-7">
+    <%# Partecipazione alla lezione: per ora solo grafica, i dati delle prenotazioni non ci sono ancora. %>
+    <%= render layout: "posturacorretta/learning/level_action", locals: { level: "lezione", title: "Partecipazione", status: "Da prenotare" } do %>
+      <dl class="pc-level-action__fields pc-lesson-session-row">
+        <% ["Data e ora", "Dove", "Insegnante", "Firma"].each do |label| %>
+          <div><dt><%= label %></dt><dd></dd></div>
+        <% end %>
+      </dl>
+      <p class="mt-3"><%= link_to "Trova un insegnante →", posturacorretta_insegnanti_path, class: "pc-level-action__link" %></p>
+    <% end %>
   </div>
 
   <div class="border-t border-slate-200 p-5 sm:p-7">
-    <div class="flex flex-wrap items-end justify-between gap-3"><div><p class="text-xs font-black uppercase tracking-[.12em] text-blue-700">Materiale della lezione</p><h3 class="mt-1 text-xl font-semibold text-slate-950">Indice dei capitoli</h3></div><span class="text-xs font-bold text-slate-500"><%= pluralize(chapters.size, "capitolo", "capitoli") %></span></div>
-    <% if chapters.any? %>
-      <ol class="mt-5 divide-y divide-slate-200 border-y border-slate-200">
-        <% chapters.each_with_index do |chapter, index| %>
-          <li><%= link_to chapter.fetch("url"), class: "group grid gap-3 px-1 py-4 transition hover:bg-slate-50 sm:grid-cols-[7rem_minmax(0,1fr)_auto] sm:items-center sm:px-3" do %>
-            <span class="text-[11px] font-black uppercase tracking-[.12em] text-slate-500">Capitolo <%= format("%02d", index + 1) %></span>
-            <strong class="text-sm leading-6 text-slate-900 group-hover:text-blue-800"><%= chapter.fetch("title") %></strong>
-            <span aria-hidden="true" class="text-blue-700">→</span>
-          <% end %></li>
-        <% end %>
-      </ol>
-    <% else %>
-      <p class="mt-5 rounded-xl border border-dashed border-slate-300 p-5 text-sm text-slate-500">I capitoli di questa lezione sono in preparazione.</p>
+    <%
+      seen_slugs = posturacorretta_completed_chapter_keys.map(&:last)
+      first_unseen = chapters.find { |chapter| !seen_slugs.include?(chapter.fetch("slug")) }
+      content_items = chapters.each_with_index.map do |chapter, index|
+        seen = seen_slugs.include?(chapter.fetch("slug"))
+        { label: "Capitolo #{format('%02d', index + 1)}", title: chapter.fetch("title"), path: chapter.fetch("url"),
+          status: seen ? :done : (chapter == first_unseen && seen_slugs.any? ? :next : :todo) }
+      end
+      # Inizia dal primo contenuto, continua dal primo non visto, rivedi se sono stati visti tutti.
+      start_action = if chapters.empty?
+        nil
+      elsif first_unseen.nil?
+        { label: "Rivedi", path: chapters.first.fetch("url") }
+      elsif first_unseen == chapters.first
+        { label: "Inizia", path: first_unseen.fetch("url") }
+      else
+        { label: "Continua", path: first_unseen.fetch("url") }
+      end
+    %>
+    <%= render "posturacorretta/learning/level_children", level: "contenuto",
+      eyebrow: "Materiale della lezione", title: "Contenuti della lezione",
+      intro: "Il materiale da vedere prima o dopo l'incontro con l'insegnante.",
+      action: start_action,
+      items: content_items, empty_text: "I contenuti di questa lezione sono in preparazione." %>
+    <%
+      # Tutte le lezioni della linea in ordine, per passare anche al corso successivo.
+      line_lessons = (line_node&.ordered_line_nodes || [course_node]).each_with_index.flat_map do |course, course_index|
+        course.children.where(view_type: "course_lesson").order(:position, :id).each_with_index.map do |lesson, index|
+          { node: lesson, label: "Lezione #{course_index + 1}.#{index + 1}", title: lesson.short_title,
+            path: posturacorretta_postura_recupero_path(tappa: lesson.slug, tab: "online") }
+        end
+      end
+      lesson_position = line_lessons.index { |item| item[:node] == lesson_node }
+    %>
+    <% if lesson_position %>
+      <%= render "posturacorretta/learning/level_pager", level: "lezione",
+        previous: (line_lessons[lesson_position - 1] if lesson_position.positive?),
+        next: line_lessons[lesson_position + 1] %>
     <% end %>
   </div>
 </section>

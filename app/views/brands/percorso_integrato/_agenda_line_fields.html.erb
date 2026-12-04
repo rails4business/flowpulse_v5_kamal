@@ -1,0 +1,9 @@
+<% if local_assigns.fetch(:editable, false) %>
+  <label class="pi-agenda-line-field"><span>Data</span><input type="date" aria-label="Data · <%= label %>"></label>
+  <label class="pi-agenda-line-field"><span>Operatore</span><input type="text" value="<%= operator %>" aria-label="Operatore · <%= label %>"></label>
+  <label class="pi-agenda-line-field"><span>Centro / modalità</span><input type="text" list="pi-agenda-locations" value="<%= location %>" placeholder="Centro, domicilio…" aria-label="Centro o modalità · <%= label %>"></label>
+<% else %>
+  <div class="pi-agenda-line-field"><span>Data</span><time datetime="<%= date %>"><%= Date.iso8601(date).strftime("%d/%m/%Y") %></time></div>
+  <div class="pi-agenda-line-field"><span>Operatore</span><span class="pi-agenda-line-value"><%= operator %></span></div>
+  <div class="pi-agenda-line-field"><span>Centro / modalità</span><span class="pi-agenda-line-value"><%= location %></span></div>
+<% end %>

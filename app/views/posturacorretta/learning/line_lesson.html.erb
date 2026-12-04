@@ -1,0 +1,19 @@
+<%# Pagina della lezione di una linea: stessa cornice (intestazione, aside, contenitore) di corso e contenuto. %>
+<% journey = @posturacorretta_home %>
+<% content_for :landing_nav do %><%= render "posturacorretta/learning/student_dashboard_header", active_item: :percorso %><% end %>
+<% content_for :title, "#{@journey_lesson_node.title.sub(/\ALezione(?: \d+)? · /, "")} · PosturaCorretta" %>
+<% content_for :description, @journey_lesson_node.description.presence || "Lezione del percorso educativo PosturaCorretta." %>
+
+<div class="min-h-screen bg-[#F6F7F4] text-slate-800">
+  <% lesson_main = capture do %>
+    <%= render "nodes/posturacorretta_home/lesson_show",
+      lesson_node: @journey_lesson_node,
+      chapters: (@journey_lesson_chapters.presence || journey.course_data&.fetch(:chapters, nil) || []) %>
+  <% end %>
+  <%= render "posturacorretta/learning/line_learning_layout",
+    active_node: @journey_lesson_node,
+    line: journey.line_node,
+    courses: journey.line_node.ordered_line_nodes,
+    main_content: lesson_main %>
+</div>
+<%= render "posturacorretta/footer" %>

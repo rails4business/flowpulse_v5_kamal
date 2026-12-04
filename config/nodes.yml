@@ -3,6 +3,7 @@ default: &default
     - accesso-area-massaggio-da-postura-e-fisiologia
     - accesso-area-massaggio-da-prima-settimana
     - lezione-1-inizia-con-posturacorretta
+    - corso-la-prima-settimana-con-posturacorretta
     - programma-area-massaggio-recupero
     - programma-igiene-posturale
     - programma-principi-di-fisioterapia
@@ -59,7 +60,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 1156.0
+          x: 986.0
           "y": 95.0
 
     voglio-collaborare:
@@ -293,7 +294,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 986.0
+          x: 816.0
           "y": -209.0
 
     corpo-come-un-giardino:
@@ -307,7 +308,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 986.0
+          x: 816.0
           "y": -95.0
 
     accesso-giardino-del-corpo-da-corpo-come-un-giardino:
@@ -332,7 +333,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 986.0
+          x: 816.0
           "y": -19.0
 
     le-tue-risorse:
@@ -346,7 +347,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 986.0
+          x: 816.0
           "y": 95.0
 
     accesso-rails4business-da-le-tue-risorse:
@@ -613,8 +614,8 @@ default: &default
       visibility: public
 
     corso-introduzione-al-percorso-integrato:
-      title: Inizia il percorso
-      description: Corso della Sessione 1 - Percorso Integrato e tre percorsi complementari, il paradigma e il metodo scientifico, il tuo stato di salute e le tre Educazioni.
+      title: Inizia con PosturaCorretta
+      description: Corso della Sessione 1 - autovalutazione dello stato di salute e introduzione al Percorso Integrato.
       line_slugs: [postura-recupero]
       node_type: project
       view_type: course
@@ -625,13 +626,12 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 476.0
-          "y": -1064.0
+          x: 465.75
+          "y": -1098.49
 
-    introduzione-al-percorso-integrato:
-      title: Lezione · Inizia il percorso
-      description: Prima lezione, indipendente dalle altre - Percorso Integrato e tre percorsi complementari, il paradigma e il metodo scientifico, il tuo stato di salute e le tre Educazioni.
-      course_key: introduzione-percorso-integrato-posturacorretta
+    test-del-tuo-stato-di-salute:
+      title: Lezione 1 · Fai il test del tuo stato di salute
+      description: Prima lezione del corso Inizia con PosturaCorretta, dedicata all'autovalutazione orientativa dello stato di salute.
       line_slugs: [postura-recupero]
       node_type: project
       view_type: course_lesson
@@ -642,8 +642,25 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 476.0
-          "y": -950.0
+          x: 455.75
+          "y": -998.33
+
+    introduzione-al-percorso-integrato:
+      title: Lezione 2 · Hai bisogno di un percorso integrato?
+      description: Seconda lezione del corso Inizia con PosturaCorretta - Percorso Integrato e tre percorsi complementari, il paradigma e il metodo scientifico, il tuo stato di salute e le tre Educazioni.
+      course_key: introduzione-percorso-integrato-posturacorretta
+      line_slugs: [postura-recupero]
+      node_type: project
+      view_type: course_lesson
+      parent_slug: corso-introduzione-al-percorso-integrato
+      position: 2
+      professional_owner_slug: markpostura
+      status: published
+      visibility: public
+      map_placements:
+        posturacorretta.org:
+          x: 460.35
+          "y": -796.33
 
     apprendimento-1-espressione:
       title: Percorso educativo · Come si esprime il corpo
@@ -677,7 +694,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 816.0
+          x: 646.0
           "y": -1064.0
 
     introduzione-postura-e-fisiologia:
@@ -694,7 +711,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 816.0
+          x: 646.0
           "y": -950.0
 
     area-massaggio-terapie-manuali-tecniche-corporee:
@@ -711,7 +728,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 986.0
+          x: 816.0
           "y": -950.0
 
     valutazione-mobilita-articolare:
@@ -741,7 +758,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 986.0
+          x: 816.0
           "y": -760.0
 
     area-mente-postura-ascolto-consapevolezza:
@@ -756,7 +773,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 986.0
+          x: 816.0
           "y": -570.0
 
     percorso-salute-nutrire-il-corpo:
@@ -771,7 +788,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 986.0
+          x: 816.0
           "y": -323.0
 
     area-alimentazione-postura-nutrimento-fisiologia:
@@ -786,7 +803,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 1156.0
+          x: 986.0
           "y": -380.0
 
     area-farmaci-postura-regolazione-medicamenti:
@@ -801,7 +818,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 1326.0
+          x: 1156.0
           "y": -266.0
 
     rinforzo-muscolare:
@@ -815,7 +832,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 1156.0
+          x: 986.0
           "y": -760.0
 
     sequenza-kinesiologia:
@@ -829,7 +846,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 1326.0
+          x: 1156.0
           "y": -760.0
 
     cinque-tibetani:
@@ -843,7 +860,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 1496.0
+          x: 1326.0
           "y": -760.0
 
     otto-pezzi-di-brocato:
@@ -857,7 +874,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 1666.0
+          x: 1496.0
           "y": -760.0
 
     sequenza-yoga:
@@ -871,7 +888,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 1836.0
+          x: 1666.0
           "y": -760.0
 
     sviluppo-movimento-bambini-dns:
@@ -885,7 +902,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 2006.0
+          x: 1836.0
           "y": -760.0
 
     animal-flow:
@@ -899,7 +916,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 2176.0
+          x: 2006.0
           "y": -760.0
 
     movimenti-arcaici:
@@ -913,7 +930,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 2346.0
+          x: 2176.0
           "y": -760.0
 
     capoeira:
@@ -927,7 +944,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 2516.0
+          x: 2346.0
           "y": -760.0
 
     tai-chi:
@@ -941,7 +958,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 2686.0
+          x: 2516.0
           "y": -760.0
 
     morfopsicologia:
@@ -955,7 +972,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 1156.0
+          x: 986.0
           "y": -570.0
 
     human-design:
@@ -969,7 +986,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 1326.0
+          x: 1156.0
           "y": -570.0
 
     caycedo-sofrologia:
@@ -983,7 +1000,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 1496.0
+          x: 1326.0
           "y": -570.0
 
     corso-corpo-e-coscienza:
@@ -997,7 +1014,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 1666.0
+          x: 1496.0
           "y": -570.0
 
     yoga-nozioni-avanzate:
@@ -1011,7 +1028,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 1836.0
+          x: 1666.0
           "y": -570.0
 
     su-wen:
@@ -1025,7 +1042,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 2006.0
+          x: 1836.0
           "y": -570.0
 
     siamo-fatti-di-parole:
@@ -1039,7 +1056,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 2176.0
+          x: 2006.0
           "y": -570.0
 
     potere-delle-storie:
@@ -1053,7 +1070,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 2346.0
+          x: 2176.0
           "y": -570.0
 
     efficacia-personale:
@@ -1067,7 +1084,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 2516.0
+          x: 2346.0
           "y": -570.0
 
     viaggio-dell-eroe:
@@ -1081,7 +1098,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 2686.0
+          x: 2516.0
           "y": -570.0
 
     medicina-del-suono:
@@ -1095,7 +1112,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 2856.0
+          x: 2686.0
           "y": -570.0
 
     teatro:
@@ -1109,7 +1126,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 3026.0
+          x: 2856.0
           "y": -570.0
 
     corso-il-giardino-del-corpo:
@@ -1123,7 +1140,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 3196.0
+          x: 3026.0
           "y": -570.0
 
     bagno-di-foresta:
@@ -1137,7 +1154,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 3366.0
+          x: 3196.0
           "y": -570.0
 
     viaggio-sonoro:
@@ -1151,7 +1168,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 3536.0
+          x: 3366.0
           "y": -570.0
 
     cosa-stiamo-mangiando:
@@ -1165,7 +1182,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 1496.0
+          x: 1326.0
           "y": -380.0
 
     cosa-e-il-cibo:
@@ -1179,7 +1196,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 1836.0
+          x: 1666.0
           "y": -380.0
 
     cibo-viene-dalla-terra:
@@ -1193,7 +1210,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 2176.0
+          x: 2006.0
           "y": -380.0
 
     cibo-e-industrializzazione:
@@ -1207,7 +1224,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 2516.0
+          x: 2346.0
           "y": -380.0
 
     cibo-trasmettere-energia:
@@ -1221,7 +1238,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 2856.0
+          x: 2686.0
           "y": -380.0
 
     medicina-dei-semplici:
@@ -1235,7 +1252,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 1666.0
+          x: 1496.0
           "y": -266.0
 
     medicina-mediterranea:
@@ -1249,7 +1266,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 2006.0
+          x: 1836.0
           "y": -266.0
 
     medicina-cinese:
@@ -1263,7 +1280,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 2346.0
+          x: 2176.0
           "y": -266.0
 
     ayurveda:
@@ -1277,7 +1294,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 2686.0
+          x: 2516.0
           "y": -266.0
 
     apprendimento-2-connessione:
@@ -1398,24 +1415,8 @@ default: &default
           x: -884.0
           "y": 722.0
 
-    corso-la-prima-settimana-con-posturacorretta:
-      title: La prima settimana con PosturaCorretta
-      description: Corso della Sessione 2 - una settimana di osservazione, una prima scheda personale, pratica e orientamento.
-      line_slugs: [postura-recupero]
-      node_type: project
-      view_type: course
-      parent_slug: introduzione-al-percorso-integrato
-      position: 1
-      professional_owner_slug: markpostura
-      status: published
-      visibility: public
-      map_placements:
-        posturacorretta.org:
-          x: 646.0
-          "y": -1064.0
-
     la-prima-settimana-con-posturacorretta:
-      title: Lezione · La prima settimana con PosturaCorretta
+      title: Lezione 3 · La prima settimana con PosturaCorretta
       lane_container: true
       course_key: inizia-con-posturacorretta
       academy_module_key: introduzione
@@ -1424,15 +1425,15 @@ default: &default
       line_slugs: [postura-recupero]
       node_type: project
       view_type: course_lesson
-      parent_slug: corso-la-prima-settimana-con-posturacorretta
-      position: 1
+      parent_slug: corso-introduzione-al-percorso-integrato
+      position: 3
       professional_owner_slug: markpostura
       status: published
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 646.0
-          "y": -950.0
+          x: 527.51
+          "y": -623.75
 
     accesso-area-movimento-da-prima-settimana:
       title: Accesso all'Area Movimento da Introduzione a Postura e fisiologia
@@ -1790,7 +1791,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 1156.0
+          x: 986.0
           "y": -1064.0
 
     accesso-corso-igiene-posturale-da-landing:
@@ -1817,7 +1818,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 1156.0
+          x: 986.0
           "y": -950.0
 
     igiene-posturale-mobilita-articolare:
@@ -1832,7 +1833,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 1326.0
+          x: 1156.0
           "y": -950.0
 
     igiene-posturale-punti-di-tensione:
@@ -1847,7 +1848,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 1496.0
+          x: 1326.0
           "y": -950.0
 
     igiene-posturale-vie-di-discesa:
@@ -1862,7 +1863,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 1666.0
+          x: 1496.0
           "y": -950.0
 
     igiene-posturale-recettori-sensoriali:
@@ -1877,7 +1878,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 1836.0
+          x: 1666.0
           "y": -950.0
 
     principi-di-fisioterapia:
@@ -1895,7 +1896,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 2006.0
+          x: 1836.0
           "y": -1064.0
 
     principi-di-fisioterapia-introduzione-riabilitazione-sistemi:
@@ -1910,7 +1911,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 2006.0
+          x: 1836.0
           "y": -950.0
 
     principi-di-fisioterapia-sistema-respiratorio:
@@ -1925,7 +1926,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 2176.0
+          x: 2006.0
           "y": -950.0
 
     principi-di-fisioterapia-sistema-nervoso-urogenitale:
@@ -1940,7 +1941,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 2346.0
+          x: 2176.0
           "y": -950.0
 
     principi-di-fisioterapia-sistema-muscolo-scheletrico:
@@ -1955,7 +1956,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 2516.0
+          x: 2346.0
           "y": -950.0
 
     principi-di-fisioterapia-sistema-cardiocircolatorio:
@@ -1970,7 +1971,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 2686.0
+          x: 2516.0
           "y": -950.0
 
     principi-di-fisioterapia-sistema-linfatico-digerente:
@@ -1985,7 +1986,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 2856.0
+          x: 2686.0
           "y": -950.0
 
     principi-di-fisioterapia-approfondimento-fisioterapia:
@@ -1998,7 +1999,7 @@ default: &default
       visibility: private
       map_placements:
         posturacorretta.org:
-          x: 2856.0
+          x: 2686.0
           "y": -1064.0
 
     biomeccanica-comportamentale-gds:
@@ -2016,7 +2017,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 3026.0
+          x: 2856.0
           "y": -1064.0
 
     biomeccanica-comportamentale-gds-cinque-direzioni-movimento:
@@ -2031,7 +2032,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 3026.0
+          x: 2856.0
           "y": -950.0
 
     biomeccanica-comportamentale-gds-catena-am:
@@ -2046,7 +2047,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 3196.0
+          x: 3026.0
           "y": -950.0
 
     biomeccanica-comportamentale-gds-catena-al:
@@ -2061,7 +2062,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 3366.0
+          x: 3196.0
           "y": -950.0
 
     biomeccanica-comportamentale-gds-catena-pm:
@@ -2076,7 +2077,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 3536.0
+          x: 3366.0
           "y": -950.0
 
     biomeccanica-comportamentale-gds-catena-pl:
@@ -2091,7 +2092,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 3706.0
+          x: 3536.0
           "y": -950.0
 
     biomeccanica-comportamentale-gds-catene-pa-ap:
@@ -2106,7 +2107,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 3876.0
+          x: 3706.0
           "y": -950.0
 
     biomeccanica-comportamentale-gds-approfondimento-gds:
@@ -2119,7 +2120,7 @@ default: &default
       visibility: private
       map_placements:
         posturacorretta.org:
-          x: 3876.0
+          x: 3706.0
           "y": -1064.0
 
     principi-di-osteopatia:
@@ -2137,7 +2138,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 4046.0
+          x: 3876.0
           "y": -1064.0
 
     principi-di-osteopatia-disfunzioni-cosa-sono:
@@ -2154,7 +2155,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 4046.0
+          x: 3876.0
           "y": -950.0
 
     principi-di-osteopatia-sistema-fasciale:
@@ -2169,7 +2170,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 4216.0
+          x: 4046.0
           "y": -950.0
 
     principi-di-osteopatia-sistema-viscerale:
@@ -2184,7 +2185,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 4386.0
+          x: 4216.0
           "y": -950.0
 
     principi-di-osteopatia-sistema-cranio-sacrale:
@@ -2199,7 +2200,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 4556.0
+          x: 4386.0
           "y": -950.0
 
     principi-di-osteopatia-sistema-neurovegetativo:
@@ -2214,7 +2215,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 4726.0
+          x: 4556.0
           "y": -950.0
 
     principi-di-osteopatia-introduzione-pnei:
@@ -2229,7 +2230,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 4896.0
+          x: 4726.0
           "y": -950.0
 
     principi-di-osteopatia-approfondimento-osteopatia:
@@ -2242,7 +2243,7 @@ default: &default
       visibility: private
       map_placements:
         posturacorretta.org:
-          x: 4896.0
+          x: 4726.0
           "y": -1064.0
 
     introduzione-al-metodo-corpo-e-coscienza:
@@ -2260,7 +2261,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 5066.0
+          x: 4896.0
           "y": -1064.0
 
     introduzione-al-metodo-corpo-e-coscienza-due-circolazioni:
@@ -2275,7 +2276,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 5066.0
+          x: 4896.0
           "y": -950.0
 
     introduzione-al-metodo-corpo-e-coscienza-tre-centri-gravita:
@@ -2290,7 +2291,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 5236.0
+          x: 5066.0
           "y": -950.0
 
     introduzione-al-metodo-corpo-e-coscienza-quattro-tipi-movimento:
@@ -2305,7 +2306,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 5406.0
+          x: 5236.0
           "y": -950.0
 
     introduzione-al-metodo-corpo-e-coscienza-cinque-elementi:
@@ -2320,7 +2321,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 5576.0
+          x: 5406.0
           "y": -950.0
 
     introduzione-al-metodo-corpo-e-coscienza-sei-coppie-meridiani:
@@ -2335,7 +2336,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 5746.0
+          x: 5576.0
           "y": -950.0
 
     introduzione-al-metodo-corpo-e-coscienza-sette-centri-neurolinfatici:
@@ -2350,7 +2351,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 5916.0
+          x: 5746.0
           "y": -950.0
 
     introduzione-al-metodo-corpo-e-coscienza-approfondimento-corpo-coscienza:
@@ -2363,7 +2364,7 @@ default: &default
       visibility: private
       map_placements:
         posturacorretta.org:
-          x: 5916.0
+          x: 5746.0
           "y": -1064.0
 
     introduzione-alla-kinesiologia-applicata:
@@ -2384,7 +2385,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 6086.0
+          x: 5916.0
           "y": -1064.0
 
     introduzione-kinesiologia-sequenza:
@@ -2399,7 +2400,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 6086.0
+          x: 5916.0
           "y": -950.0
 
     altre-metodiche-posturali:
@@ -2417,7 +2418,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 6256.0
+          x: 6086.0
           "y": -950.0
 
     altre-metodiche-posturali-sintesi-percorso:
@@ -2433,7 +2434,7 @@ default: &default
       visibility: public
       map_placements:
         posturacorretta.org:
-          x: 6426.0
+          x: 6256.0
           "y": -950.0
 
     accesso-categoria-metodiche-da-altre-metodiche:

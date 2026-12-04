@@ -35,7 +35,7 @@
           <div class="pc-intro-program-list__lesson-head">
             <%= link_to lesson.fetch(:path), class: "pc-intro-program-list__lesson-title" do %>
               <%= box %>
-              <span>Lezione <%= group_index + 1 %>.<%= lesson_index + 1 %> · <%= lesson.fetch(:title).delete_prefix("Lezione · ") %></span>
+              <span>Lezione <%= group_index + 1 %>.<%= lesson_index + 1 %> · <%= lesson.fetch(:title).sub(/\ALezione(?: \d+)? · /, "") %></span>
             <% end %>
             <span class="pc-intro-program-list__options">
               <% %w[Online Centro Domicilio].each do |place| %>

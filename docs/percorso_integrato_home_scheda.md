@@ -54,6 +54,51 @@ Verifica locale dell'assemblaggio: **34 test, 401 asserzioni, nessun errore o fa
 documenti pubblici, l'accesso riservato ai materiali tutor, gli otto capitoli, le ancore univoche
 e i redirect. RuboCop pulito sui quattro file Ruby interessati; `git diff --check` senza errori.
 
+## Prova dei filtri condivisi — 27 novembre 2026
+
+Il prototipo `docs/private_prototypes/viste_html/agenda_filtri_percorso_integrato.html` viene
+adattato nelle due tab **Programma professionisti** e **Calendario**, nello stile del foglio:
+righe separate da linee, senza card interne. La tab Info mantiene i dati della scheda.
+
+- Un solo stato dei filtri: modalità (Tutte / In autonomia / Con professionista), professionista,
+  ambiti attuali e aree di intervento sotto “Altri filtri”. Scelte nello stesso gruppo in OR;
+  gruppi diversi in AND.
+- Il passaggio tra tab conserva le selezioni. Il collegamento “Calendario” del professionista seleziona il
+  professionista e apre il Calendario; il reset ripristina tutto e richiude gli altri filtri.
+- Nel Programma ogni professionista ha un'intestazione compatta e la valutazione/proposta consultabile
+  in un dettaglio. Seguono le singole voci del programma: ad esempio quattro sedute di fisioterapia,
+  scheda esercizi e programma in autonomia. Ognuna occupa una riga con **Programma, Data, Operatore,
+  Centro/modalità** e si espande per mostrare le cose da fare. Le sei voci raggruppano tutte le otto
+  attività precedenti, senza perderle o ripeterle.
+- I campi Data, Operatore e Centro/modalità sono compilabili per la prova, anche per le attività
+  senza data nel Calendario. Il luogo propone Centro, In autonomia, Domicilio e Online, e consente
+  di scrivere il nome del centro. Le modifiche restano passando tra tab, ma non sono salvate e non
+  creano prenotazioni. Anche queste righe usano il partial condiviso `agenda_line_fields`.
+- Nel Calendario compaiono prima gli appuntamenti da oggi in avanti, in ordine crescente di data,
+  poi le attività senza data fissata. Le ricorrenze della settimana sono scritte sotto l'attività,
+  senza ripeterla per ogni giorno. I passati restano in uno storico richiudibile, dai più recenti.
+- Il YAML collega le attività comuni a programmi e calendario tramite identificativi locali.
+  Sono conservati valutazioni, programmi, cinque sedute originali e tutte le dieci ricorrenze sui
+  sette giorni; due appuntamenti futuri di fantasia (1 e 3 dicembre) mostrano l'ordine della prova.
+  Nessuna tabella o credenziale introdotta: sono dati della sola scheda di esempio.
+- I contatori distinguono professionisti/programmi da appuntamenti in arrivo, attività senza data
+  e appuntamenti passati. “In autonomia” descrive l'attività, non il contratto del professionista.
+- Stile in `percorso_integrato_agenda.css`, comportamento in `sheet_agenda_controller.js`, funzioni
+  di filtro in `sheet_agenda_filters.js`, risoluzione attività/date in `PercorsoIntegrato::SheetAgenda`.
+  Il punto separato sulla stampa completa della scheda resta da affrontare.
+
+Verifiche: **35 test Rails, 418 asserzioni** e **5 test JavaScript** senza fallimenti.
+Un primo passaggio ha subito un timeout nella lettura di un Markdown delle linee guida; il
+ricontrollo completo dei file interessati è passato. Provati nel browser accordion, filtri,
+risultati vuoti, reset, selezione conservata tra tab e mobile a 390 px senza overflow della pagina.
+Ricontrollo dopo la disposizione a righe: **11 test, 314 asserzioni**, tutti passati. Verificata
+anche la visibilità completa della linguetta selezionata su mobile. RuboCop pulito sui cinque
+file Ruby interessati e compilazione Tailwind completata.
+Ricontrollo delle voci compatte e dei campi: **12 test, 329 asserzioni**, tutti passati; verificata
+anche la copertura delle attività da parte delle voci di programma del professionista.
+Provati nel browser scrittura di data, operatore e luogo e conservazione dei valori passando tra
+tab; verificati anche quattro campi allineati sul desktop e assenza di overflow a 390 px.
+
 ## Attenzione
 
 Dolore, patologia e trattamenti sono dati sanitari (categoria particolare GDPR). La scheda in home resta un esempio

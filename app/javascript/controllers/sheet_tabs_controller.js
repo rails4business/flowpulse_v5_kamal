@@ -9,6 +9,10 @@ export default class extends Controller {
     this.show(event.currentTarget.dataset.key)
   }
 
+  navigate(event) {
+    this.show(event.detail.key)
+  }
+
   show(key) {
     this.tabTargets.forEach((tab) => {
       const selected = tab.dataset.key === key
@@ -16,5 +20,10 @@ export default class extends Controller {
       tab.tabIndex = selected ? 0 : -1
     })
     this.panelTargets.forEach((panel) => { panel.hidden = panel.dataset.key !== key })
+    const selectedTab = this.tabTargets.find(tab => tab.dataset.key === key)
+    const tablist = selectedTab?.closest('[role="tablist"]')
+    if (tablist && tablist.scrollWidth > tablist.clientWidth) {
+      selectedTab.scrollIntoView({ block: "nearest", inline: "nearest" })
+    }
   }
 }

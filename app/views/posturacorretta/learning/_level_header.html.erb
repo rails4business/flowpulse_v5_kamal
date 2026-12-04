@@ -1,0 +1,22 @@
+<%# Testata comune alle pagine di corso, lezione e contenuto (Corso → Lezione → Contenuti).
+    level: "corso" (blu, iscrizione) · "lezione" (viola, partecipazione) · "contenuto" (verde, presa visione).
+    trail: [[testo, percorso o nil], ...] dalla linea al livello attuale. title e description sono facoltativi
+    (il contenuto ha il titolo nel testo); extra aggiunge etichette o comandi accanto al livello. %>
+<% level = local_assigns.fetch(:level) %>
+<% trail = local_assigns.fetch(:trail, []) %>
+<header class="pc-level-header is-<%= level %>">
+  <% if trail.any? %>
+    <nav class="pc-level-header__trail" aria-label="Posizione nel programma">
+      <% trail.each_with_index do |(text, path), index| %>
+        <% if index.positive? %><span aria-hidden="true">›</span><% end %>
+        <% if path %><%= link_to text, path %><% else %><span><%= text %></span><% end %>
+      <% end %>
+    </nav>
+  <% end %>
+  <div class="pc-level-header__row">
+    <span class="pc-level-header__level"><%= local_assigns.fetch(:label) %></span>
+    <%= local_assigns[:extra] %>
+  </div>
+  <% if local_assigns[:title].present? %><h1 id="<%= local_assigns[:title_id] %>" class="pc-level-header__title"><%= local_assigns[:title] %></h1><% end %>
+  <% if local_assigns[:description].present? %><p class="pc-level-header__description"><%= local_assigns[:description] %></p><% end %>
+</header>

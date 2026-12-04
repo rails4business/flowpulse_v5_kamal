@@ -1,0 +1,40 @@
+<div class="pi-agenda-filters pi-print-skip" aria-label="Filtri del calendario">
+  <div class="pi-agenda-filters__top">
+    <div class="pi-agenda-modes" role="group" aria-label="Modalità delle attività">
+      <% [["tutti", "Tutte"], ["autonomia", "In autonomia"], ["professionista", "Con professionista"]].each do |key, label| %>
+        <button type="button" aria-pressed="<%= key == 'tutti' %>" data-sheet-agenda-target="control" data-filter="mode" data-value="<%= key %>" data-action="sheet-agenda#filter"><%= label %></button>
+      <% end %>
+    </div>
+    <label class="pi-agenda-professional" for="pi-agenda-professional">
+      <span>Professionista</span>
+      <select id="pi-agenda-professional" data-sheet-agenda-target="professional" data-action="change->sheet-agenda#professionalChanged">
+        <option value="">Tutti i professionisti</option>
+        <% agenda.professionals.each do |person| %><option value="<%= person.fetch('id') %>"><%= person.fetch("nome") %></option><% end %>
+      </select>
+    </label>
+  </div>
+  <div class="pi-agenda-filter-row" role="group" aria-label="Ambito delle attività">
+    <span class="pi-agenda-filter-label">Ambito</span>
+    <button type="button" class="pi-agenda-chip" aria-pressed="true" data-sheet-agenda-target="control" data-filter="scopes" data-value="" data-action="sheet-agenda#filter">Tutti</button>
+    <% ambiti.each do |key, scope| %>
+      <button type="button" class="pi-agenda-chip" aria-pressed="false" data-sheet-agenda-target="control" data-filter="scopes" data-value="<%= key %>" data-action="sheet-agenda#filter">
+        <span class="pi-agenda-dot <%= color_for.(key).fetch(:dot) %>" aria-hidden="true"></span><%= scope.fetch("etichetta") %>
+      </button>
+    <% end %>
+  </div>
+  <details class="pi-agenda-more" data-sheet-agenda-target="more">
+    <summary>Altri filtri <span>· area di intervento</span></summary>
+    <div class="pi-agenda-filter-row" role="group" aria-label="Area di intervento">
+      <button type="button" class="pi-agenda-chip" aria-pressed="true" data-sheet-agenda-target="control" data-filter="areas" data-value="" data-action="sheet-agenda#filter">Tutte le aree</button>
+      <% sheet.fetch("aree").each do |key, label| %>
+        <button type="button" class="pi-agenda-chip" aria-pressed="false" data-sheet-agenda-target="control" data-filter="areas" data-value="<%= key %>" data-action="sheet-agenda#filter">
+          <span class="pi-agenda-dot <%= PosturacorrettaTaxonomies.load.fetch('areas').fetch(key).fetch('classes') %>" aria-hidden="true"></span><%= label %>
+        </button>
+      <% end %>
+    </div>
+  </details>
+  <div class="pi-agenda-filters__bottom">
+    <span role="status" aria-live="polite" data-sheet-agenda-target="summary"></span>
+    <button type="button" data-sheet-agenda-target="reset" data-action="sheet-agenda#reset" disabled>Azzera filtri</button>
+  </div>
+</div>

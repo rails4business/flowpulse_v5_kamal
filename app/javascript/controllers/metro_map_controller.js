@@ -4,7 +4,7 @@ import { calculateMetroSchematicLayout, routeMetroConnection, routeMetroNetwork 
 const SVG_NS = "http://www.w3.org/2000/svg"
 
 export default class extends Controller {
-  static targets = ["canvas", "stage", "detailsPanel", "title", "meta", "openLink", "openMetroLink", "editNodeLink", "empty", "fullscreenButton", "renderStatus", "editButton", "saveButton", "structureButton", "moveModeButton", "linePanel", "exportPanel", "structurePanel", "nodeTab", "bridgeTab", "parentTab", "lineStationIds", "lineStationList", "newNodeParentId", "newNodeParentButton", "bridgeSourceId", "bridgeTargetId", "bridgeSourceButton", "bridgeTargetButton", "moveNodeId", "moveParentId", "moveNodeButton", "moveParentButton", "legendPanel"]
+  static targets = ["canvas", "stage", "detailsPanel", "title", "meta", "openLink", "openMetroLink", "editNodeLink", "empty", "fullscreenButton", "renderStatus", "localSourceButton", "editButton", "editBar", "editSummary", "editSaveButton", "structureButton", "moveModeButton", "linePanel", "exportPanel", "structurePanel", "nodeTab", "bridgeTab", "parentTab", "lineStationIds", "lineStationList", "newNodeParentId", "newNodeParentButton", "bridgeSourceId", "bridgeTargetId", "bridgeSourceButton", "bridgeTargetButton", "moveNodeId", "moveParentId", "moveNodeButton", "moveParentButton", "legendPanel"]
   static values = { graph: Object, saveUrl: String }
 
   connect() {
@@ -19,6 +19,7 @@ export default class extends Controller {
     document.removeEventListener("fullscreenchange", this.fullscreenHandler)
     if (this.keyHandler) document.removeEventListener("keydown", this.keyHandler)
     if (this.railUpdateFrame) cancelAnimationFrame(this.railUpdateFrame)
+    clearTimeout(this.urlUpdateTimer)
   }
 
   render() {
@@ -51,7 +52,7 @@ export default class extends Controller {
     this.svg.setAttribute("aria-label", `Mappa metropolitana di ${this.graphValue.domain}`)
     this.svg.setAttribute("preserveAspectRatio", "xMidYMid meet")
     this.fullBounds = layout.bounds
-    this.viewBox = { ...this.fullBounds }
+    this.viewBox = this.viewBoxFromUrl() || { ...this.fullBounds }
     this.applyViewBox()
     if (grid) this.svg.append(this.drawGrid(grid))
 
@@ -108,7 +109,18 @@ export default class extends Controller {
     const bottom = bands.at(-1).bottom
     const xs = Array.from(positions.values()).filter((position) => position.y >= top && position.y <= bottom && position.x >= left).map((position) => position.x)
     const columns = Math.max(1, Math.round((Math.max(firstX, ...xs) - firstX) / step) + 1)
-    return { label: grid.column_label || "Sessione", firstX, step, left, right: left + columns * step, top, bottom, bands, columns }
+    const occupiedCells = new Set()
+    for (let column = 0; column < columns; column++) {
+      const centerX = firstX + column * step
+      bands.forEach((band, row) => {
+        const occupied = Array.from(positions.values()).some((position) =>
+          Math.abs(position.x - centerX) < step * 0.35 &&
+          position.y >= band.top + 34 && position.y <= band.bottom
+        )
+        if (occupied) occupiedCells.add(`${column}:${row}`)
+      })
+    }
+    return { label: grid.column_label || "Sessione", emptyLabel: grid.empty_label, firstX, step, left, right: left + columns * step, top, bottom, bands, columns, occupiedCells }
   }
 
   drawGrid(grid) {
@@ -124,13 +136,30 @@ export default class extends Controller {
 
     grid.bands.forEach((band, index) => {
       element("rect", { x: grid.left, y: band.top, width: grid.right - grid.left, height: band.bottom - band.top, fill: index % 2 ? "#f1f5f9" : "#ffffff", opacity: "0.75" })
-      element("text", { x: grid.left + 10, y: band.top + 18, fill: "#64748b", "font-size": "13", "font-weight": "800" }, band.label)
+      element("text", { x: grid.left - 12, y: band.top + 18, fill: "#64748b", "font-size": "13", "font-weight": "800", "text-anchor": "end" }, band.label)
     })
     for (let column = 0; column <= grid.columns; column++) {
       const x = grid.left + column * grid.step
       element("line", { x1: x, y1: grid.top, x2: x, y2: grid.bottom, stroke: "#e2e8f0", "stroke-width": "1.5" })
       if (column < grid.columns) {
         element("text", { x: x + grid.step / 2, y: grid.top + 22, fill: "#475569", "font-size": "13", "font-weight": "800", "text-anchor": "middle" }, `${grid.label} ${column + 1}`)
+      }
+    }
+    if (grid.emptyLabel) {
+      for (let column = 0; column < grid.columns; column++) {
+        grid.bands.forEach((band, row) => {
+          if (grid.occupiedCells.has(`${column}:${row}`)) return
+
+          element("text", {
+            x: grid.firstX + column * grid.step,
+            y: (Math.max(band.top, grid.top + 34) + band.bottom) / 2,
+            fill: "#94a3b8",
+            "font-size": "11",
+            "font-weight": "700",
+            "font-style": "italic",
+            "text-anchor": "middle"
+          }, grid.emptyLabel)
+        })
       }
     }
     element("line", { x1: grid.left, y1: grid.top + 34, x2: grid.right, y2: grid.top + 34, stroke: "#cbd5e1", "stroke-width": "1.5" })
@@ -418,7 +447,10 @@ export default class extends Controller {
       this.applyViewBox()
     })
     this.svg.addEventListener("pointerup", () => {
-      if (this.stationDrag) this.updateRails()
+      if (this.stationDrag) {
+        this.updateRails()
+        this.updateEditBar()
+      }
       this.dragStart = null
       this.stationDrag = null
     })
@@ -492,6 +524,7 @@ export default class extends Controller {
       collapsed: this.collapsedById.get(node.id)
     })
     this.refreshVisibility()
+    this.updateEditBar()
   }
 
   refreshVisibility() {
@@ -603,19 +636,62 @@ export default class extends Controller {
   }
 
   toggleEdit() {
-    this.editMode = !this.editMode
-    this.editButtonTarget.textContent = this.editMode ? "Esci dalla modifica" : "Modifica"
-    this.saveButtonTarget.hidden = !this.editMode
+    if (this.editMode) {
+      if (this.pendingPositions.size > 0 && !window.confirm("Ci sono coordinate non salvate. Vuoi annullarle e terminare la modifica?")) return
+      this.cancelEdit()
+      return
+    }
+
+    this.editMode = true
+    this.editOriginalPositions = new Map(Array.from(this.positions, ([id, position]) => [id, { ...position }]))
+    this.editOriginalCollapsed = new Map(this.collapsedById)
+    this.editButtonTarget.hidden = true
+    this.editBarTarget.hidden = false
     this.structureButtonTarget.hidden = !this.editMode
     this.moveModeButtonTarget.hidden = !this.editMode
-    if (!this.editMode) this.structurePanelTarget.hidden = true
-    this.renderStatusTarget.textContent = this.editMode
-      ? "Trascina un Node con ciò che segue; usa +/− per mostrare o nascondere la prosecuzione"
-      : `${this.nodes.size} stazioni · ${this.edges.length} binari`
+    this.renderStatusTarget.textContent = "Trascina un Node con ciò che segue; usa +/− per mostrare o nascondere la prosecuzione"
     this.editNodeLinkTarget.hidden = !this.editMode || !this.selectedNode
     this.svg.querySelectorAll(".station-collapse-control").forEach((control) => {
-      control.style.display = this.editMode ? "block" : "none"
+      control.style.display = "block"
     })
+    this.updateEditBar()
+  }
+
+  finishEdit() {
+    this.editMode = false
+    this.editOriginalPositions = null
+    this.editOriginalCollapsed = null
+    this.editButtonTarget.hidden = false
+    this.editBarTarget.hidden = true
+    this.structureButtonTarget.hidden = true
+    this.moveModeButtonTarget.hidden = true
+    this.structurePanelTarget.hidden = true
+    this.editNodeLinkTarget.hidden = true
+    this.svg.querySelectorAll(".station-collapse-control").forEach((control) => { control.style.display = "none" })
+    this.renderStatusTarget.textContent = `${this.nodes.size} stazioni · ${this.edges.length} binari`
+  }
+
+  cancelEdit() {
+    if (this.editOriginalPositions) {
+      this.positions = new Map(Array.from(this.editOriginalPositions, ([id, position]) => [id, { ...position }]))
+      this.positions.forEach((position, id) => {
+        this.svg.querySelector(`[data-station-id="${id}"]`)?.setAttribute("transform", `translate(${position.x} ${position.y})`)
+      })
+    }
+    if (this.editOriginalCollapsed) this.collapsedById = new Map(this.editOriginalCollapsed)
+    this.pendingPositions.clear()
+    this.updateRails()
+    this.refreshVisibility()
+    this.finishEdit()
+  }
+
+  updateEditBar(message = null) {
+    if (!this.editMode) return
+    const count = this.pendingPositions.size
+    this.editSummaryTarget.textContent = message || (count > 0
+      ? `${count} ${count === 1 ? "coordinata modificata" : "coordinate modificate"} · salvataggio necessario`
+      : "Nessuna coordinata modificata")
+    this.editSaveButtonTarget.disabled = count === 0
   }
 
   toggleMoveMode() {
@@ -629,18 +705,34 @@ export default class extends Controller {
   }
 
   async savePositions() {
-    const token = document.querySelector("meta[name='csrf-token']")?.content
-    const response = await fetch(this.saveUrlValue, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json", "X-CSRF-Token": token, Accept: "application/json" },
-      body: JSON.stringify({ positions: Array.from(this.pendingPositions.values()) })
-    })
-    if (!response.ok) {
-      this.renderStatusTarget.textContent = "Impossibile salvare le posizioni"
+    if (this.pendingPositions.size === 0) {
+      this.finishEdit()
       return
     }
-    this.pendingPositions.clear()
-    this.renderStatusTarget.textContent = "Posizioni salvate per questa mappa"
+
+    this.updateEditBar("Salvataggio delle coordinate…")
+    this.editSaveButtonTarget.disabled = true
+    const token = document.querySelector("meta[name='csrf-token']")?.content
+    try {
+      const response = await fetch(this.saveUrlValue, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json", "X-CSRF-Token": token, Accept: "application/json" },
+        body: JSON.stringify({ positions: Array.from(this.pendingPositions.values()) })
+      })
+      if (!response.ok) throw new Error(`HTTP ${response.status}`)
+
+      this.pendingPositions.clear()
+      this.finishEdit()
+      this.renderStatusTarget.textContent = "Coordinate salvate nel database · salva ora nella fonte locale"
+      this.localSourceButtonTarget.textContent = "YAML ⚠"
+      this.localSourceButtonTarget.title = "Coordinate salvate nel database ma non ancora nella fonte locale"
+      this.localSourceButtonTarget.classList.remove("border-slate-200", "bg-white", "text-slate-700")
+      this.localSourceButtonTarget.classList.add("border-amber-300", "bg-amber-50", "text-amber-800")
+    } catch (_error) {
+      this.renderStatusTarget.textContent = "Impossibile salvare le posizioni"
+      this.updateEditBar("Salvataggio non riuscito · riprova")
+      this.editSaveButtonTarget.disabled = false
+    }
   }
 
   changeDomain(event) {
@@ -668,6 +760,55 @@ export default class extends Controller {
 
   applyViewBox() {
     this.svg?.setAttribute("viewBox", `${this.viewBox.x} ${this.viewBox.y} ${this.viewBox.width} ${this.viewBox.height}`)
+    this.scheduleUrlUpdate()
+  }
+
+  // Posizione e zoom nell'URL (?x=&y=&z=): x/y sono il centro della vista, z lo zoom rispetto alla mappa intera.
+  viewBoxFromUrl() {
+    const params = new URLSearchParams(window.location.search)
+    if (!params.has("z")) {
+      try {
+        const saved = JSON.parse(localStorage.getItem(this.viewStorageKey()) || "null")
+        if (saved) ["x", "y", "z"].forEach((key) => params.set(key, saved[key]))
+      } catch (_error) { /* localStorage non disponibile o valore corrotto */ }
+    }
+    const x = parseFloat(params.get("x"))
+    const y = parseFloat(params.get("y"))
+    const z = parseFloat(params.get("z"))
+    if (![x, y, z].every(Number.isFinite) || z <= 0) return null
+    const width = Math.max(240, Math.min(this.fullBounds.width * 2, this.fullBounds.width / z))
+    const height = width * (this.fullBounds.height / this.fullBounds.width)
+    return { x: x - width / 2, y: y - height / 2, width, height }
+  }
+
+  viewStorageKey() {
+    return `metro-map-view:${this.graphValue.domain}`
+  }
+
+  scheduleUrlUpdate() {
+    clearTimeout(this.urlUpdateTimer)
+    this.urlUpdateTimer = setTimeout(() => this.writeViewBoxToUrl(), 200)
+  }
+
+  writeViewBoxToUrl() {
+    if (!this.viewBox || !this.fullBounds) return
+    const url = new URL(window.location.href)
+    const isFit = ["x", "y", "width", "height"].every((key) => Math.abs(this.viewBox[key] - this.fullBounds[key]) < 0.5)
+    const view = {
+      x: Math.round(this.viewBox.x + this.viewBox.width / 2),
+      y: Math.round(this.viewBox.y + this.viewBox.height / 2),
+      z: (this.fullBounds.width / this.viewBox.width).toFixed(2)
+    }
+    if (isFit) {
+      ["x", "y", "z"].forEach((key) => url.searchParams.delete(key))
+    } else {
+      Object.entries(view).forEach(([key, value]) => url.searchParams.set(key, value))
+    }
+    try {
+      if (isFit) localStorage.removeItem(this.viewStorageKey())
+      else localStorage.setItem(this.viewStorageKey(), JSON.stringify(view))
+    } catch (_error) { /* localStorage non disponibile */ }
+    if (url.href !== window.location.href) window.history.replaceState(window.history.state, "", url)
   }
 
   async toggleFullscreen() {

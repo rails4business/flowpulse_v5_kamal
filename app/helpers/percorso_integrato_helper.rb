@@ -1,4 +1,12 @@
 module PercorsoIntegratoHelper
+  def percorso_integrato_activity_data(activity, kind:)
+    {
+      sheet_agenda_target: "record", kind: kind, activity: activity.fetch("id"),
+      professional: activity.fetch("professionista_id"), scope: activity.fetch("ambito"),
+      mode: activity.fetch("modalita"), areas: activity.fetch("aree").join(" ")
+    }
+  end
+
   def percorso_integrato_document_path(slug)
     percorso_integrato_guidelines_path(doc: slug, anchor: "doc-#{slug}")
   end

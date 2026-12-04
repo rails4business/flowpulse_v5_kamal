@@ -1,0 +1,56 @@
+<article class="pc-course-main-enter min-w-0 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
+  <div class="max-w-4xl">
+    <% if posturacorretta_editorial_preview? && Rails.env.development? %>
+      <div class="mb-4 rounded-lg border border-sky-200 bg-sky-50 px-4 py-3 text-xs leading-5 text-sky-900"><strong>Ambiente di sviluppo.</strong> Questo stato editoriale è locale e non modifica la produzione.</div>
+    <% end %>
+    <%
+      content_seen = @completed_chapter_slugs.include?(@lesson.fetch("slug"))
+      content_seen_at = @completed_chapter_commitments[@lesson.fetch("slug")]&.actual_ended_at
+      content_label = "Capitolo #{format('%02d', @lesson_number)}"
+      content_trail = if @line_content_line
+        course_node = @line_content_lesson.parent
+        course_number = (@line_content_courses.index(course_node) || 0) + 1
+        lesson_number = (course_node.children.where(view_type: "course_lesson").order(:position, :id).index(@line_content_lesson) || 0) + 1
+        [[@line_content_line.title, posturacorretta_line_sheet_path(@line_content_line)],
+         ["Corso #{course_number}", posturacorretta_course_node_path(course_node)],
+         ["Lezione #{course_number}.#{lesson_number}", posturacorretta_postura_recupero_path(tappa: @line_content_lesson.slug, tab: "online")]]
+      else
+        [[@selected_course.fetch("title"), posturacorretta_course_path(corso: @reader_course_slug)]]
+      end
+    %>
+    <%= render "posturacorretta/learning/level_header",
+      level: "contenuto",
+      trail: content_trail,
+      label: content_label,
+      extra: safe_join([
+        tag.span(@lesson.fetch("access", "free") == "free" ? "Libero" : "A pagamento", class: "rounded-full bg-emerald-50 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-emerald-700"),
+        render("posturacorretta/learning/publication_admin_bar", chapter: @lesson, inline: true)
+      ]) %>
+    <% if @lesson_access_allowed %>
+      <%= render "posturacorretta/shared/rich_text", rendered_content: markdown(@lesson_content), class_name: "mt-4 min-w-0" %>
+    <% else %>
+      <section class="mt-6 rounded-2xl border border-amber-200 bg-amber-50 p-6">
+        <h2 class="text-xl font-semibold text-amber-950">Capitolo a pagamento</h2>
+        <p class="mt-2 text-sm leading-6 text-amber-900">L'acquisto non è ancora attivo. Il contenuto resterà protetto finché non saranno definite offerta e modalità di accesso.</p>
+      </section>
+    <% end %>
+    <% if @lesson_access_allowed %>
+      <% content_seen = @completed_chapter_slugs.include?(@lesson.fetch("slug")) %>
+      <%= render layout: "posturacorretta/learning/level_action", locals: { level: "contenuto", title: "Presa visione", status: (content_seen ? "Visto#{" il #{content_seen_at.strftime("%d/%m/%Y")}" if content_seen_at}" : "Da vedere"), status_done: content_seen } do %>
+        <% if !@course_enrollment && @course_lessons.first == @lesson && authenticated? %>
+          <%= button_to "Inizia il corso", posturacorretta_course_enrollment_path(corso: @reader_course_slug), params: { capitolo: @lesson.fetch("slug") }, class: "pc-action-button pc-action-button--primary", aria: { label: "Inizia il corso e apri il primo capitolo" } %>
+        <% elsif @course_enrollment && !@completed_chapter_slugs.include?(@lesson.fetch("slug")) && @chapter_completion_unlocked %>
+          <%= button_to "Segna come letto", posturacorretta_course_chapter_completion_path(corso: @reader_course_slug, capitolo: @lesson.fetch("slug")), class: "pc-action-button pc-action-button--success", aria: { label: "Segna il capitolo come letto" } %>
+        <% elsif @course_enrollment && !@completed_chapter_slugs.include?(@lesson.fetch("slug")) %>
+          <span class="rounded-lg bg-slate-100 px-3 py-2 text-sm font-bold text-slate-500">🔒 Completa prima il capitolo precedente</span>
+        <% elsif @completed_chapter_slugs.include?(@lesson.fetch("slug")) %>
+          <% completed_at = @completed_chapter_commitments.fetch(@lesson.fetch("slug")).actual_ended_at %>
+          <p class="inline-flex items-center gap-2 text-sm font-bold text-emerald-700"><span class="grid size-5 place-items-center rounded-full bg-emerald-600 text-[11px] text-white" aria-hidden="true">✓</span>Letto<% if completed_at %> il <time datetime="<%= completed_at.iso8601 %>"><%= completed_at.strftime("%d/%m/%Y") %></time><% end %></p>
+        <% elsif !authenticated? %>
+          <p class="pc-level-action__note"><%= link_to "Accedi", new_session_path(return_to: request.fullpath), class: "pc-level-action__link" %> per segnare i contenuti che hai visto.</p>
+        <% end %>
+      <% end %>
+    <% end %>
+    <%= local_assigns[:pager] %>
+  </div>
+</article>

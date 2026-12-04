@@ -10,6 +10,19 @@ module PosturacorrettaHelper
     "progetti" => "piattaforma-flowpulse-rails4business"
   }.freeze
 
+  # Scheda in home di ogni linea del programma (parte del percorso educativo); senza scheda si torna alla home.
+  LINE_SHEET_PARTS = {
+    "area-massaggio-terapie-manuali-tecniche-corporee" => "recupero-massaggio",
+    "area-movimento-postura-attivita-motoria" => "movimento-allenamento",
+    "area-mente-postura-ascolto-consapevolezza" => "mente",
+    "percorso-salute-nutrire-il-corpo" => "fisiologia"
+  }.freeze
+
+  def posturacorretta_line_sheet_path(line)
+    part = LINE_SHEET_PARTS[line&.slug]
+    part ? posturacorretta_path(area: "espressione", parte: part) : posturacorretta_path
+  end
+
   def posturacorretta_course_node_path(node, fallback_slug: nil)
     posturacorretta_course_path(corso: node&.show_content&.slug || node&.slug || fallback_slug)
   end

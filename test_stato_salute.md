@@ -33,7 +33,7 @@ Test principale per osservare salute, prevenzione, capacità e benessere. Tempo 
 2. Hai sintomi o disturbi non ancora chiariti che ti preoccupano?
 3. Assumi regolarmente farmaci o utilizzi ausili sanitari?
 4. Hai subito recentemente interventi, traumi o ricoveri?
-5. Sei già seguito da un medico o da un altro professionista sanitario?
+5. Sei già seguito da un medico o da altri professionisti sanitari?
 
 Le risposte servono a contestualizzare il profilo e non fanno aumentare o diminuire il punteggio.
 

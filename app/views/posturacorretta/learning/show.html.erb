@@ -3,7 +3,8 @@
 <% content_for :landing_nav do %>
   <% if @dashboard_kind == "student" %>
     <%= render "posturacorretta/learning/student_dashboard_header" %>
-  <% elsif @course_overview %>
+  <% elsif @course_overview || (@lesson && @line_content_line) %>
+    <%# Corso e contenuto di una linea hanno la stessa intestazione del sito. %>
     <%= render "posturacorretta/learning/student_dashboard_header", active_item: :percorso %>
   <% elsif context_course && context_mode %>
     <%= render "posturacorretta/learning/course_reader_header", course: context_course, active: context_mode, mobile_only: @lesson.present? %>

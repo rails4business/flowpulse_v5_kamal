@@ -390,10 +390,10 @@ class NodesControllerTest < ActionDispatch::IntegrationTest
     assert_select ".pc-home-tab", text: "Lezione"
     assert_select ".pc-home-journey__breadcrumb", text: /Prima settimana/
     assert_select ".pc-home-journey__aside .pc-program-stepper", count: 1
-    assert_select ".pc-home-journey__aside", text: /Inizia con PosturaCorretta/
+    assert_select ".pc-home-journey__aside", text: /Inizia il percorso/
     assert_select ".pc-home-journey__aside .pc-program-stepper__step--course", count: 3
     assert_select ".pc-home-journey__aside .pc-program-stepper__step--lesson", count: 3
-    assert_select ".pc-home-journey__aside a[aria-label='Apri il corso Inizia il percorso'][href='#{posturacorretta_course_path(corso: "introduzione-percorso-integrato-posturacorretta")}']", count: 1
+    assert_select ".pc-home-journey__aside a[aria-label='Apri il corso Il Percorso Integrato per la salute'][href='#{posturacorretta_course_path(corso: "introduzione-percorso-integrato-posturacorretta")}']", count: 1
     assert_select ".pc-home-panel--lezioni", text: /Lezione 1/
     assert_select ".pc-program-stepper__step[href^='#{posturacorretta_postura_recupero_path}']", minimum: 1
     assert_select ".node-public-reading-nav-static", count: 0
@@ -432,8 +432,8 @@ class NodesControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_select "section[aria-labelledby='journey-lesson-title']", count: 1 do
-      assert_select "h2", text: "Inizia il percorso"
-      assert_select ".pc-lesson-session-row", text: /Data e ora.*Centro.*Insegnante.*Firma/m
+      assert_select "h1", text: "Inizia il percorso"
+      assert_select ".pc-lesson-session-row", text: /Data e ora.*Dove.*Insegnante.*Firma/m
       assert_select ".node-public-content", count: 0
       assert_select "iframe", count: 0
     end

@@ -6664,9 +6664,9 @@ body[data-layout="dashboard"] [data-dashboard-main] {
 /* Percorso Integrato · scheda della persona: schede, filtri del calendario, sedute, settimana di autonomia. */
 .pi-sheet-tablist { position: relative; z-index: 1; display: flex; align-items: flex-end; gap: .3rem; overflow-x: auto; padding: 0 1rem; scrollbar-width: none; }
 .pi-sheet-tablist::-webkit-scrollbar { display: none; }
-.pi-sheet-tab { flex: none; border: 1px solid #cbd5e1; border-bottom-color: #e2e8f0; border-radius: .7rem .7rem 0 0; background: #e8eef5; padding: .55rem 1.2rem; color: #475569; font-size: .9rem; font-weight: 800; cursor: pointer; }
+.pi-sheet-tab { flex: none; border: 1px solid #cbd5e1; border-bottom-color: #e2e8f0; border-radius: .7rem .7rem 0 0; background: #e8eef5; padding: .55rem 1.2rem; color: #475569; font-size: .9rem; font-weight: 800; text-decoration: none; cursor: pointer; }
 .pi-sheet-tab:hover { background: #f1f5f9; color: #047857; }
-.pi-sheet-tab[aria-selected="true"] { border-color: #e2e8f0; border-bottom-color: #fff; background: #fff; padding-top: .75rem; color: #065f46; }
+.pi-sheet-tab[aria-selected="true"], .pi-sheet-tab[aria-current="page"] { border-color: #e2e8f0; border-bottom-color: #fff; background: #fff; padding-top: .75rem; color: #065f46; }
 .pi-sheet-folder { position: relative; overflow: hidden; margin-top: -1px; border: 1px solid #e2e8f0; border-radius: 1rem; background: #fff; box-shadow: 0 1px 2px rgb(15 23 42 / 5%); }
 .pi-sheet-filters { display: flex; flex-wrap: nowrap; align-items: center; gap: .4rem; overflow-x: auto; margin-top: 1rem; padding-bottom: .25rem; scrollbar-width: none; }
 .pi-sheet-filters::-webkit-scrollbar { display: none; }
@@ -6738,3 +6738,75 @@ body[data-layout="dashboard"] [data-dashboard-main] {
 .pc-line-aside__content .pc-line-aside__icon { margin-top: .05rem; }
 .pc-line-aside__type { display: block; color: #059669; font-size: .58rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
 .pc-line-aside__content .pc-line-aside__label { -webkit-line-clamp: 3; }
+
+/* PosturaCorretta · testata comune di corso (blu), lezione (viola) e contenuto (verde). */
+.pc-level-header { --pc-level: #1d4ed8; --pc-level-soft: #eff6ff; --pc-level-border: #bfdbfe; }
+.pc-level-header.is-lezione { --pc-level: #6d28d9; --pc-level-soft: #f5f3ff; --pc-level-border: #ddd6fe; }
+.pc-level-header.is-contenuto { --pc-level: #047857; --pc-level-soft: #ecfdf5; --pc-level-border: #a7f3d0; }
+.pc-level-header__trail { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .45rem; margin-bottom: .75rem; color: #64748b; font-size: .78rem; font-weight: 600; }
+.pc-level-header__trail a { color: #475569; text-decoration: none; }
+.pc-level-header__trail a:hover { color: var(--pc-level); }
+.pc-level-header__row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.pc-level-header__level { border: 1px solid var(--pc-level-border); border-radius: 999px; background: var(--pc-level-soft); padding: .25rem .7rem; color: var(--pc-level); font-size: .68rem; font-weight: 900; letter-spacing: .13em; text-transform: uppercase; }
+header.pc-level-header h1.pc-level-header__title { margin: .75rem 0 0; font-family: inherit; color: #0f172a; font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 650; letter-spacing: -.03em; line-height: 1.15; }
+.pc-level-header__description { max-width: 48rem; margin: .6rem 0 0; color: #475569; font-size: .9rem; line-height: 1.6; }
+.pc-line-aside__lines { display: grid; gap: .5rem; margin-top: 1rem; border-top: 1px solid #e2e8f0; padding-top: 1rem; }
+.pc-line-aside__line { display: block; border: 1px solid #e2e8f0; border-radius: .7rem; padding: .6rem .75rem; color: #0f172a; text-decoration: none; }
+.pc-line-aside__line small { display: block; color: #1d4ed8; font-size: .65rem; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
+.pc-line-aside__line strong { display: block; margin-top: .15rem; font-size: .82rem; font-weight: 800; line-height: 1.3; }
+.pc-line-aside__line:hover strong { color: #1d4ed8; }
+
+/* PosturaCorretta · elenco dei figli, uguale in corso (lezioni, viola) e lezione (contenuti, verde). */
+.pc-children { --pc-level: #6d28d9; --pc-level-soft: #f5f3ff; --pc-level-border: #ddd6fe; }
+.pc-children.is-contenuto { --pc-level: #047857; --pc-level-soft: #ecfdf5; --pc-level-border: #a7f3d0; }
+.pc-children__eyebrow { margin: 0; color: var(--pc-level); font-size: .7rem; font-weight: 900; letter-spacing: .15em; text-transform: uppercase; }
+.pc-children__title { margin: .25rem 0 0; color: #0f172a; font-size: 1.35rem; font-weight: 650; letter-spacing: -.02em; }
+.pc-children__intro { max-width: 42rem; margin: .4rem 0 0; color: #475569; font-size: .88rem; line-height: 1.6; }
+.pc-children__list { margin: 1.1rem 0 0; padding: 0; border-top: 1px solid #e2e8f0; list-style: none; }
+.pc-children__list > li { border-bottom: 1px solid #e2e8f0; }
+.pc-children__row { display: flex; align-items: center; gap: .9rem; padding: .85rem .5rem; color: #0f172a; text-decoration: none; transition: background .15s ease; }
+a.pc-children__row:hover { background: var(--pc-level-soft); }
+.pc-children__status { display: grid; flex: none; width: 1.6rem; height: 1.6rem; place-items: center; border: 2px solid #cbd5e1; border-radius: 999px; color: #fff; font-size: .7rem; font-weight: 900; }
+.pc-children__row.is-done .pc-children__status { border-color: #059669; background: #059669; }
+.pc-children__row.is-next .pc-children__status { border-color: var(--pc-level); color: var(--pc-level); font-size: .55rem; }
+.pc-children__text { flex: 1; min-width: 0; }
+.pc-children__text small { display: block; color: var(--pc-level); font-size: .65rem; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
+.pc-children__text strong { display: block; margin-top: .1rem; font-size: .95rem; font-weight: 700; line-height: 1.35; }
+a.pc-children__row:hover .pc-children__text strong { color: var(--pc-level); }
+.pc-children__row.is-static .pc-children__text strong { color: #64748b; }
+.pc-children__meta { flex: none; color: #64748b; font-size: .75rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.pc-children__arrow { flex: none; color: var(--pc-level); }
+.pc-children__empty { margin: 1rem 0 0; border: 1px dashed #cbd5e1; border-radius: .75rem; padding: 1rem; color: #64748b; font-size: .88rem; }
+
+/* PosturaCorretta · riquadro azione del livello: Iscrizione (corso), Partecipazione (lezione), Presa visione (contenuto). */
+.pc-level-action { --pc-level: #1d4ed8; --pc-level-soft: #eff6ff; --pc-level-border: #bfdbfe; margin-top: 1.25rem; border: 1px solid var(--pc-level-border); border-left-width: 4px; border-radius: .9rem; background: var(--pc-level-soft); padding: 1rem 1.15rem; }
+.pc-level-action.is-lezione { --pc-level: #6d28d9; --pc-level-soft: #f5f3ff; --pc-level-border: #ddd6fe; }
+.pc-level-action.is-contenuto { --pc-level: #047857; --pc-level-soft: #ecfdf5; --pc-level-border: #a7f3d0; }
+.pc-level-action__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; }
+.pc-level-action__title { margin: 0; color: var(--pc-level); font-size: .72rem; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+.pc-level-action__status { display: inline-flex; align-items: center; gap: .35rem; border-radius: 999px; background: #fff; padding: .2rem .6rem; color: #475569; font-size: .72rem; font-weight: 700; }
+.pc-level-action__status.is-done { color: var(--pc-level); }
+.pc-level-action__body { margin-top: .75rem; }
+.pc-level-action__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1rem; }
+.pc-level-action__note { margin: 0; color: #475569; font-size: .82rem; font-weight: 600; }
+.pc-level-action__fields { display: grid; gap: .6rem 1.25rem; margin: 0; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); }
+.pc-level-action__fields dt { color: #64748b; font-size: .62rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
+.pc-level-action__fields dd { min-height: 1.6rem; margin: .2rem 0 0; border-bottom: 1px solid #cbd5e1; color: #0f172a; font-size: .88rem; }
+.pc-level-action__link { color: var(--pc-level); font-size: .85rem; font-weight: 800; text-decoration: none; }
+
+/* PosturaCorretta · navigazione precedente/successivo dello stesso livello, in fondo al riquadro. */
+.pc-level-pager { --pc-level: #1d4ed8; --pc-level-soft: #eff6ff; display: grid; gap: .75rem; margin-top: 1.5rem; border-top: 1px solid #e2e8f0; padding-top: 1.25rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pc-level-pager.is-lezione { --pc-level: #6d28d9; --pc-level-soft: #f5f3ff; }
+.pc-level-pager.is-contenuto { --pc-level: #047857; --pc-level-soft: #ecfdf5; }
+.pc-level-pager__link { display: block; border: 1px solid #e2e8f0; border-radius: .8rem; padding: .75rem .9rem; color: #0f172a; text-decoration: none; transition: background .15s ease, border-color .15s ease; }
+.pc-level-pager__link:hover { border-color: var(--pc-level); background: var(--pc-level-soft); }
+.pc-level-pager__link.is-next { grid-column: 2; text-align: right; }
+.pc-level-pager__link small { display: block; color: var(--pc-level); font-size: .65rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
+.pc-level-pager__link strong { display: block; margin-top: .2rem; font-size: .88rem; font-weight: 700; line-height: 1.35; }
+@media (max-width: 640px) {
+  .pc-level-pager { grid-template-columns: 1fr; }
+  .pc-level-pager__link.is-next { grid-column: auto; }
+}
+.pc-children__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; }
+.pc-children__action { border-radius: .6rem; background: var(--pc-level); padding: .55rem 1.1rem; color: #fff; font-size: .85rem; font-weight: 800; text-decoration: none; }
+.pc-children__action:hover { filter: brightness(.92); }

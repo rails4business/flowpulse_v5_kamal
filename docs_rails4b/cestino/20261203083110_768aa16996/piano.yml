@@ -1,0 +1,114 @@
+---
+titolo: Revisione delle cartelle di Node e Content
+descrizione: 'Riorganizzare le sorgenti locali di Node e Content prima di rivedere
+  database, accessi o sincronizzazione con la produzione. Definire una struttura canonica
+  che distingua i dati FlowPulse, GeneraImpresa e i progetti dei suoi imprenditori.
+  Preservare temporaneamente le sorgenti precedenti e aggiornare i soli lettori necessari.
+  Questo progetto non modifica autenticazione, BrandAccess, ruoli, schema del database,
+  deploy o produzione: tali temi appartengono ai progetti successivi della roadmap
+  generale.'
+steps:
+- id: 01_struttura_cartelle
+  titolo: Definire la struttura canonica delle cartelle
+  descrizione: 'Proporre l''albero locale per FlowPulse, GeneraImpresa, imprenditori
+    e progetti e stabilire dove collocare Node YAML, Content Markdown e configurazioni.
+    Risultato verificabile: struttura ed esempi minimi approvati prima degli spostamenti.'
+  stima_minuti: 60
+  stato: verificato
+  tempo_impiegato: 0
+  tempo_precedente_minuti: 0
+  sessioni: []
+  approvato: true
+  note: ''
+  modalita: implementazione_breve
+  analisi_letta_impronta: d125e6f1b02dbc1a5aa3f793fd2de2e8d6222053e8f53303b567abebc6c203c8
+  modalita_analisi_impronta: d125e6f1b02dbc1a5aa3f793fd2de2e8d6222053e8f53303b567abebc6c203c8
+  breve_analisi_impronta: d125e6f1b02dbc1a5aa3f793fd2de2e8d6222053e8f53303b567abebc6c203c8
+  rilascio_modalita: piano
+  concluso_il: '2026-12-02T20:21:25+01:00'
+- id: 02_classificazione_sorgenti
+  titolo: Classificare i Node e Content locali esistenti
+  descrizione: Classificare config/nodes.yml e le aree pertinenti di config/data,
+    indicando lettori, duplicazioni, destinazione proposta e casi ambigui. Non estendere
+    il censimento a database, ruoli o deploy. Nessuno spostamento in questo step.
+  stima_minuti: 90
+  stato: implementato
+  tempo_impiegato: 0
+  tempo_precedente_minuti: 0
+  sessioni: []
+  approvato: true
+  note: ''
+  analisi_letta_impronta: bf13553b0d5197750cb638e644905e4e0577d38f2bf8b625d6e0f3503ff8ff48
+  modalita: implementazione_completa
+  modalita_analisi_impronta: bf13553b0d5197750cb638e644905e4e0577d38f2bf8b625d6e0f3503ff8ff48
+  piano_implementazione_impronta: 4efb0729ae16ae74e539153f7f9d0d6f8b84355edb631c4235f43a62eb85c562
+  piano_implementazione_approvato_il: '2026-12-02T22:09:35+01:00'
+  processo_implementato_impronta: 4efb0729ae16ae74e539153f7f9d0d6f8b84355edb631c4235f43a62eb85c562
+  processo_implementato_il: '2026-12-02T22:09:45+01:00'
+- id: 03_riordino_flowpulse
+  titolo: Riordinare i file FlowPulse
+  descrizione: 'Spostare e uniformare soltanto i Node e Content classificati come
+    FlowPulse, preservando contenuto, metadati, ordine e provenienza. Risultato verificabile:
+    confronto prima-dopo e validazione dei file migrati.'
+  stima_minuti: 120
+  stato: da_fare
+  tempo_impiegato: 0
+  tempo_precedente_minuti: 0
+  sessioni: []
+  approvato: true
+  note: ''
+- id: 04_riordino_generaimpresa
+  titolo: Riordinare GeneraImpresa e i progetti degli imprenditori
+  descrizione: 'Spostare e uniformare la radice GeneraImpresa e i dati dei progetti,
+    raggruppandoli per imprenditore e progetto. Non usare il codice del ruolo come
+    nome rigido della cartella. Risultato verificabile: confini riconoscibili, confronto
+    prima-dopo e sorgenti precedenti ancora recuperabili.'
+  stima_minuti: 150
+  stato: da_fare
+  tempo_impiegato: 0
+  tempo_precedente_minuti: 0
+  sessioni: []
+  approvato: true
+  note: ''
+- id: 05_adeguamento_lettori
+  titolo: Adeguare i lettori alla nuova struttura
+  descrizione: 'Aggiornare soltanto servizi, configurazioni e test che leggono i file
+    spostati, senza cambiare dati, policy o scritture nel database. Risultato verificabile:
+    ricerca dei vecchi percorsi e test mirati dei lettori.'
+  stima_minuti: 150
+  stato: da_fare
+  tempo_impiegato: 0
+  tempo_precedente_minuti: 0
+  sessioni: []
+  approvato: true
+  note: ''
+- id: 06_verifica_locale
+  titolo: Verificare dati e funzionamento locale
+  descrizione: 'Confrontare Node e Content prima e dopo il riordino e verificare localmente
+    pagine e flussi interessati. Risultato verificabile: rapporto delle differenze,
+    test superati e casi non migrati dichiarati.'
+  stima_minuti: 90
+  stato: da_fare
+  tempo_impiegato: 0
+  tempo_precedente_minuti: 0
+  sessioni: []
+  approvato: true
+  note: ''
+- id: 07_documentazione_passaggio
+  titolo: Documentare la struttura e i temi rinviati
+  descrizione: 'Documentare cartelle, convenzioni, ownership, lettori attivi e legacy
+    rimasto. Consegnare le decisioni ai futuri piani di database, accessi e sincronizzazione
+    senza implementarli. Risultato verificabile: guida locale e lista esplicita dei
+    temi rinviati.'
+  stima_minuti: 60
+  stato: da_fare
+  tempo_impiegato: 0
+  tempo_precedente_minuti: 0
+  sessioni: []
+  approvato: true
+  note: ''
+bozza: bozze/28_11_2026_08_53_1_flowpulse_e_generaimpresa_struttura_canonica_di_node_content_progetti_e_ammini.md
+bozza_impronta: 95a51ed6352d0157272aa40bf0e076d8388036c5eea8f813b19efd5c31a54584
+chiusura:
+  commit_push: false
+  deploy: false

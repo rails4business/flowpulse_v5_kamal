@@ -96,6 +96,9 @@ Rails.application.routes.draw do
   patch "flowpulse/rete/metropolitana/:hostname/genitore" => "admin/metro_maps#update_parent",
       as: :flowpulse_metro_map_parent,
       constraints: { hostname: /[^\/]+/ }
+  post "flowpulse/rete/metropolitana/:hostname/fonte-locale" => "admin/metro_maps#save_local_source",
+      as: :flowpulse_metro_map_local_source,
+      constraints: { hostname: /[^\/]+/ }
   get "flowpulse/rete/metropolitana/:hostname/esporta/:catalog" => "admin/metro_maps#export_catalog",
       as: :flowpulse_metro_map_export,
       constraints: { hostname: /[^\/]+/, catalog: /map|lines|nodes/ }

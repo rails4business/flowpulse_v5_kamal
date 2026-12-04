@@ -31,7 +31,7 @@ class Posturacorretta::CourseNavigationTest < ActionDispatch::IntegrationTest
     get course_path
 
     assert_response :success
-    assert_select "[data-course-video-placeholder]"
+    assert_select "[data-course-video-placeholder]", count: 0
     assert_select "#line-learning-aside nav[aria-label='Programma della linea']" do
       assert_select "a[aria-current='page']", count: 1
       assert_select "a[aria-current='page'][href=?]", course_path

@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# Crea un dump PostgreSQL del database locale nella repository privata dei dati.
+# Uso: bin/backup_local_db
+set -euo pipefail
+
+PROJECT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
+BACKUP_ROOT="${FLOWPULSE_BACKUP_DIR:-${PROJECT_DIR}/../backup_docs_flowpulse_5/database_dumps}"
+DEST_DIR="${BACKUP_ROOT}/locale"
+DATABASE_NAME="${DB_NAME:-flowpulse_v_5_development}"
+DATABASE_HOST="${DB_HOST:-localhost}"
+DATABASE_PORT="${DB_PORT:-5432}"
+KEEP="${FLOWPULSE_BACKUP_KEEP:-8}"
+
+mkdir -p "$DEST_DIR"
+file="$DEST_DIR/${DATABASE_NAME}-$(date +%Y-%m-%d_%H-%M-%S).dump"
+
+dump_args=(--format=custom --file="$file.partial" --host="$DATABASE_HOST" --port="$DATABASE_PORT")
+if [ -n "${DB_USERNAME:-}" ]; then dump_args+=(--username="$DB_USERNAME"); fi
+
+PGPASSWORD="${POSTGRES_PASSWORD:-}" pg_dump "${dump_args[@]}" "$DATABASE_NAME"
+
+if [ ! -s "$file.partial" ] || ! pg_restore --list "$file.partial" > /dev/null 2>&1; then
+  rm -f "$file.partial"
+  echo "Dump locale non valido" >&2
+  exit 1
+fi
+
+mv "$file.partial" "$file"
+chmod 600 "$file"
+
+find "$DEST_DIR" -maxdepth 1 -type f -name '*.dump' -print0 \
+  | xargs -0 ls -1t \
+  | tail -n +$((KEEP + 1)) \
+  | while IFS= read -r old; do rm -f "$old"; done
+
+(cd "$DEST_DIR" && shasum -a 256 ./*.dump > SHA256SUMS.txt)
+echo "Dump locale salvato in $file ($(du -h "$file" | cut -f1))"

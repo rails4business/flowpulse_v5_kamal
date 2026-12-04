@@ -1,0 +1,29 @@
+<%# Programma dei professionisti: un elenco semplice di voci, ognuna con quante sedute prevede e dove.
+    Le date delle sedute si fissano nel Calendario. %>
+<ul class="pi-agenda-programs">
+  <% agenda.professionals.each do |pro| %>
+    <% color = color_for.(pro.fetch("ambito")) %>
+    <li class="pi-agenda-program">
+      <header class="pi-agenda-program__heading">
+        <p class="pi-agenda-program__name"><span class="pi-agenda-dot <%= color.fetch(:dot) %>" aria-hidden="true"></span><%= pro.fetch("nome") %></p>
+        <span class="pi-agenda-program__role"><%= pro.fetch("ruolo") %></span>
+        <span class="pi-agenda-scope <%= color.fetch(:soft) %>"><%= ambiti.fetch(pro.fetch("ambito")).fetch("etichetta") %></span>
+        <% if pro.fetch("nome") == presa.fetch("professionista") %><span class="pi-agenda-program__owner">Ha aperto il percorso</span><% end %>
+      </header>
+      <dl class="pi-agenda-program__notes">
+        <div><dt>Valutazione del <%= format_date.(pro.dig("visita", "data")) %></dt><dd><%= pro.dig("visita", "note") %></dd></div>
+        <div><dt>Programma proposto</dt><dd><%= pro.fetch("programma") %></dd></div>
+      </dl>
+      <div class="pi-agenda-items-head" aria-hidden="true"><span>Voce del programma</span><span>Quante</span><span>Dove</span></div>
+      <ol class="pi-agenda-items" aria-label="Programma di <%= pro.fetch('nome') %>">
+        <% pro.fetch("voci_programma").each do |plan| %>
+          <li class="pi-agenda-item">
+            <span class="pi-agenda-item__title"><%= plan.fetch("titolo") %></span>
+            <span class="pi-agenda-item__count"><%= plan["quantita"] || "—" %></span>
+            <span class="pi-agenda-item__place"><%= plan.fetch("luogo") %></span>
+          </li>
+        <% end %>
+      </ol>
+    </li>
+  <% end %>
+</ul>

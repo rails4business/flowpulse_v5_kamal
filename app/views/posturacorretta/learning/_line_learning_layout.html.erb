@@ -2,6 +2,7 @@
 <% line = local_assigns.fetch(:line) %>
 <% courses = local_assigns.fetch(:courses) %>
 <% main_content = local_assigns.fetch(:main_content) %>
+<% active_content = local_assigns[:active_content] %>
 
 <main class="min-h-screen bg-slate-50" data-controller="mobile-aside" data-action="keydown@window->mobile-aside#keydown">
   <div class="border-b border-slate-200 bg-white p-4 lg:hidden">
@@ -18,7 +19,7 @@
         <button type="button" class="rounded-lg p-2 text-slate-500" data-mobile-aside-target="close" data-action="mobile-aside#close" aria-label="Chiudi indice">✕</button>
       </div>
       <div data-action="click->mobile-aside#closeFromNavigation">
-        <%= render "posturacorretta/learning/line_course_aside", active_node: active_node, line: line, courses: courses %>
+        <%= render "posturacorretta/learning/line_course_aside", active_node: active_node, line: line, courses: courses, active_content: active_content %>
       </div>
     </aside>
 

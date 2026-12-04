@@ -11,7 +11,7 @@ module Posturacorretta
     }.freeze
 
     STATIONS = [
-      ["introduzione-al-percorso-integrato", "Inizia il percorso"],
+      ["introduzione-al-percorso-integrato", "Inizia il tuo percorso integrato multidisciplinare"],
       ["la-prima-settimana-con-posturacorretta", "Prima settimana"],
       ["introduzione-postura-e-fisiologia", "Postura e fisiologia"],
       ["area-massaggio-terapie-manuali-tecniche-corporee", "Area Recupero e terapie manuali"],

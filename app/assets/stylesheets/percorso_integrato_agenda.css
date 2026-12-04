@@ -1,0 +1,106 @@
+/* Filtri condivisi della scheda di esempio: programmi e calendario. */
+.pi-agenda [hidden] { display: none !important; }
+.pi-agenda-filters { margin: 1.3rem 0; border-top: 1px solid #dce5ec; border-bottom: 1px solid #dce5ec; padding: 1rem 0; }
+.pi-agenda-filters__top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem; }
+.pi-agenda-modes { display: inline-flex; flex-wrap: wrap; gap: .2rem; border: 1px solid #dce5ec; border-radius: .7rem; background: #eaf0f5; padding: .2rem; }
+.pi-agenda-modes button { border: 0; border-radius: .5rem; background: transparent; padding: .55rem .75rem; color: #475569; font-size: .8rem; font-weight: 700; cursor: pointer; }
+.pi-agenda-modes button[aria-pressed="true"] { background: #173f43; color: #fff; box-shadow: 0 1px 3px #0f172a15; }
+.pi-agenda-professional { display: grid; flex: 1 1 12rem; max-width: 18rem; gap: .35rem; }
+.pi-agenda-professional > span, .pi-agenda-filter-label { color: #64748b; font-size: .68rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+.pi-agenda-professional select { width: 100%; border: 1px solid #cbd5e1; border-radius: .5rem; background: #fff; padding: .55rem 2rem .55rem .7rem; color: #334155; font: inherit; font-size: .8rem; }
+.pi-agenda-filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-top: .9rem; }
+.pi-agenda-filter-label { margin-right: .25rem; }
+.pi-agenda-chip { display: inline-flex; align-items: center; gap: .4rem; border: 1px solid #d7e0e8; border-radius: 999px; background: #fff; padding: .4rem .65rem; color: #475569; font-size: .76rem; font-weight: 600; cursor: pointer; }
+.pi-agenda-chip[aria-pressed="true"] { border-color: #047857; background: #ecfdf5; color: #065f46; box-shadow: 0 0 0 1px #04785720; }
+.pi-agenda-chip:hover { border-color: #94a3b8; }
+.pi-agenda-dot { display: inline-block; flex: none; width: .6rem; height: .6rem; border-radius: 50%; }
+.pi-agenda-more { margin-top: 1rem; border-top: 1px dashed #cbd5e1; padding-top: .75rem; }
+.pi-agenda-more summary { width: fit-content; cursor: pointer; color: #334155; font-size: .78rem; font-weight: 700; }
+.pi-agenda-more summary span { color: #64748b; font-weight: 400; }
+.pi-agenda-filters__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; margin-top: .9rem; color: #64748b; font-size: .75rem; }
+.pi-agenda-filters__bottom button { border: 0; background: transparent; color: #047857; font: inherit; font-weight: 700; cursor: pointer; }
+.pi-agenda-filters__bottom button:disabled { color: #94a3b8; cursor: default; }
+.pi-agenda button:focus-visible, .pi-agenda select:focus-visible, .pi-agenda input:focus-visible, .pi-agenda summary:focus-visible { outline: 2px solid #047857; outline-offset: 3px; }
+.pi-agenda-programs { margin: 1rem 0 0; padding: 0; border-top: 1px solid #dce5ec; list-style: none; }
+.pi-agenda-program { border-bottom: 1px solid #dce5ec; padding: 1rem 0; }
+.pi-agenda-program__name { display: flex; align-items: center; gap: .5rem; margin: 0; font-size: .9rem; font-weight: 750; }
+.pi-agenda-scope { border: 1px solid #dce5ec; border-radius: 999px; padding: .3rem .6rem; color: #475569; font-size: .7rem; font-weight: 700; }
+.pi-agenda-program__owner { margin: 0; color: #64748b; font-size: .72rem; font-weight: 600; }
+.pi-agenda-program__activities { display: grid; margin: .65rem 0 0; padding: 0; border-top: 1px solid #e2e8f0; list-style: none; }
+.pi-agenda-undated { display: grid; margin: 1rem 0 0; padding: 0; border-top: 1px solid #e2e8f0; list-style: none; }
+.pi-agenda-history { margin-top: 1.5rem; border-top: 1px solid #e2e8f0; padding-top: 1rem; }
+.pi-agenda-history > summary { cursor: pointer; color: #64748b; font-size: .85rem; font-weight: 700; }
+.pi-agenda-activity { display: flex; align-items: center; gap: .5rem; border-bottom: 1px solid #e2e8f0; padding: .8rem 0; }
+.pi-agenda-activity > div { min-width: 0; }
+.pi-agenda-activity__title { margin: 0; color: #334155; font-size: .83rem; line-height: 1.5; }
+.pi-agenda-activity__meta { margin: .3rem 0 0; color: #64748b; font-size: .67rem; line-height: 1.5; }
+.pi-agenda-tags { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .4rem; }
+.pi-agenda-tags > span { border: 1px solid #dce5ec; border-radius: .3rem; padding: .12rem .35rem; color: #475569; font-size: .65rem; line-height: 1.4; }
+.pi-agenda-calendar-link { display: inline-flex; gap: .5rem; border: 0; background: transparent; margin-left: auto; color: #047857; font-size: .75rem; font-weight: 700; cursor: pointer; }
+.pi-agenda-section-title { margin: 1.7rem 0 0; color: #334155; font-size: .85rem; font-weight: 800; }
+.pi-agenda-empty { margin-top: 1rem; border: 1px dashed #cbd5e1; border-radius: .75rem; padding: 1.5rem; color: #64748b; font-size: .85rem; text-align: center; }
+.pi-agenda .pi-sheet-sessions { gap: 0; border-top: 1px solid #e2e8f0; }
+.pi-agenda .pi-sheet-session { border: 0; border-bottom: 1px solid #e2e8f0; border-radius: 0; padding: .9rem 0; }
+@media (max-width: 480px) {
+  .pi-agenda-filters { padding: .9rem 0; }
+  .pi-agenda-modes { width: 100%; }
+  .pi-agenda-modes button { flex: 1; padding: .6rem .35rem; font-size: .7rem; }
+  .pi-agenda-professional { max-width: none; }
+  .pi-agenda-program { padding: 1rem 0; }
+}
+@media print {
+  .pi-agenda-filters, .pi-agenda-calendar-link, .pi-agenda-empty { display: none !important; }
+  .pi-agenda [data-sheet-agenda-target="record"][hidden],
+  .pi-agenda [data-sheet-agenda-target="group"][hidden] { display: revert !important; }
+  .pi-agenda .pi-sheet-panel[hidden] { display: block !important; }
+  .pi-agenda-program, .pi-agenda-voice, .pi-agenda-activity { break-inside: avoid; }
+}
+
+/* Programmi e attività: una riga, con le stesse colonne in entrambe le viste. */
+.pi-agenda-program__heading { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .8rem; }
+.pi-agenda-program__role { color: #64748b; font-size: .75rem; }
+.pi-agenda-program__notes { display: grid; gap: .6rem 1.5rem; margin: .7rem 0 0; font-size: .78rem; line-height: 1.5; }
+.pi-agenda-program__notes dt { color: #64748b; font-size: .65rem; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; }
+.pi-agenda-program__notes dd { margin: .15rem 0 0; color: #334155; }
+@media (min-width: 768px) { .pi-agenda-program__notes { grid-template-columns: 1fr 1fr; } }
+
+/* Voci del programma: titolo, quante sedute, dove. */
+.pi-agenda-items-head, .pi-agenda-item { display: grid; grid-template-columns: minmax(0, 1fr) 4.5rem minmax(7rem, .7fr); align-items: baseline; gap: .75rem; }
+.pi-agenda-items-head { margin-top: 1rem; border-bottom: 1px solid #cbd5e1; padding: .4rem 0; color: #64748b; font-size: .65rem; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; }
+.pi-agenda-items { margin: 0; padding: 0; list-style: none; }
+.pi-agenda-item { border-bottom: 1px solid #e2e8f0; padding: .6rem 0; font-size: .84rem; }
+.pi-agenda-item:last-child { border-bottom: 0; }
+.pi-agenda-item__title { color: #0f172a; font-weight: 650; }
+.pi-agenda-item__count { color: #065f46; font-weight: 800; font-variant-numeric: tabular-nums; text-align: center; }
+.pi-agenda-items-head span:nth-child(2) { text-align: center; }
+.pi-agenda-item__place { color: #475569; font-size: .78rem; }
+
+/* Calendario: una sezione per voce di programma, una riga per seduta. */
+.pi-agenda-voice { margin-top: 1.6rem; }
+.pi-agenda-voice__title { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; margin: 0; color: #0f172a; font-size: .92rem; font-weight: 800; }
+.pi-agenda-voice__count { color: #64748b; font-size: .78rem; font-weight: 600; }
+.pi-agenda-voice__meta { margin: .2rem 0 .3rem; color: #64748b; font-size: .75rem; }
+.pi-agenda-slot__n { display: inline-grid; flex: none; place-items: center; width: 1.4rem; height: 1.4rem; margin-right: .55rem; border: 1.5px solid #334155; border-radius: 50%; font-size: .68rem; font-weight: 800; }
+.pi-agenda .pi-agenda-line-title { display: flex; align-items: center; }
+.pi-agenda .pi-sheet-session.is-past .pi-agenda-slot__n { border-color: #047857; background: #047857; color: #fff; }
+.pi-agenda-slot__open { color: #b45309; font-size: .8rem; font-weight: 700; }
+.pi-agenda .pi-sheet-session.is-open .pi-agenda-slot__n { border-style: dashed; color: #b45309; border-color: #d97706; }
+.pi-agenda-draft-note { margin: .75rem 0; color: #64748b; font-size: .72rem; }
+.pi-agenda-line-head, .pi-agenda .pi-agenda-line { display: grid; grid-template-columns: minmax(12rem, 1.7fr) 8.6rem minmax(9rem, 1fr) minmax(10rem, 1.1fr); align-items: center; gap: .75rem; }
+.pi-agenda-line-head { margin-top: .75rem; border-bottom: 1px solid #cbd5e1; padding: .5rem 0; color: #64748b; font-size: .65rem; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; }
+.pi-agenda .pi-agenda-line { padding: .65rem 0; }
+.pi-agenda-line-field { display: block; min-width: 0; margin: 0; }
+.pi-agenda-line-field > span:first-child { display: none; }
+.pi-agenda-line-field input { width: 100%; min-width: 0; max-width: 100%; border: 0; border-bottom: 1px solid #cbd5e1; border-radius: 0; background: transparent; padding: .35rem 0; color: #334155; font: inherit; font-size: .78rem; }
+.pi-agenda-line-field time, .pi-agenda-line-value { color: #475569; font-size: .8rem; line-height: 1.5; font-variant-numeric: tabular-nums; }
+.pi-agenda-line-title { min-width: 0; color: #334155; font-size: .82rem; line-height: 1.45; }
+.pi-agenda-line-title > small { display: block; }
+.pi-agenda-activity--compact { flex-wrap: wrap; padding: .5rem 0; }
+.pi-agenda-activity--compact .pi-agenda-activity__title { flex: 1; min-width: 10rem; }
+.pi-agenda-activity--compact .pi-agenda-activity__meta { margin: 0; }
+@media (max-width: 900px) {
+  .pi-agenda-line-head { display: none; }
+  .pi-agenda .pi-agenda-line { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .35rem .8rem; padding: .8rem 0; }
+  .pi-agenda-line > :first-child, .pi-agenda-line > :last-child { grid-column: 1 / -1; }
+  .pi-agenda-line-field > span:first-child { display: block; margin: .3rem 0 0; color: #64748b; font-size: .6rem; font-weight: 700; text-transform: uppercase; }
+}

@@ -93,6 +93,11 @@ class NodesController < ApplicationController
     response.set_header("X-Robots-Tag", "noindex, nofollow")
     prepare_public_node(node, navigation_domain: domain, domain_root: true)
     prepare_posturacorretta_home(node)
+    # Lezione di una linea: stessa cornice delle pagine di corso e contenuto.
+    if @journey_lesson_node && @posturacorretta_home.tab == "online" && @posturacorretta_home.line_node
+      render "posturacorretta/learning/line_lesson", layout: "landing"
+      return
+    end
     render :show
   end
 
